@@ -61,6 +61,7 @@ dt{color:var(--muted);font-size:14px}dd{margin:0;overflow-wrap:anywhere}
   <h1>Имущество ЦОД Пахра</h1>
   <label>Код доступа<input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
   <button class="primary">Войти</button>
+  <button id="guest" type="button">Смотреть без кода</button>
   <div class="error" id="loginError" role="alert"></div>
 </form>
 
@@ -109,7 +110,7 @@ const CHIPS = {
   dup:['Дубли QR', i => i[F.qr] && qrCount[norm(i[F.qr])] > 1]
 };
 const PAGE = 60;
-let items = [], fields = [], me = null, code = '', chip = '', limit = PAGE, qrCount = {}, scanner = null, session = 0;
+let items = [], fields = [], me = null, code = '', chip = '', limit = PAGE, qrCount = {}, scanner = null, session = 0, pendingScan = '';
 
 const store = {
   get(){ try { return localStorage.getItem('inv-code') || ''; } catch(e) { return ''; } },
@@ -149,6 +150,7 @@ function toast(text){
 function showLogin(message){
   session++; items = []; me = null; code = ''; store.set('');
   closeScanner(); $('card').close();
+  $('q').value = ''; chip = ''; limit = PAGE;
   $('app').hidden = true; $('login').hidden = false; $('loginError').textContent = message || '';
 }
 
@@ -162,12 +164,17 @@ async function load(){
     store.set(code);
     $('login').hidden = true; $('app').hidden = false;
     $('who').textContent = me.name;
+    $('logout').textContent = me.guest ? 'Войти' : 'Выйти';
     $('add').hidden = me.role !== 'edit';
     index(); buildFilters(); render();
+    if (pendingScan && !me.guest) {
+      const text = pendingScan; pendingScan = '';
+      if (me.role === 'edit') onScan(text); else toast('Этот код даёт только просмотр');
+    }
     return true;
   } catch(e) {
     if (mine !== session) return false;
-    if (e.message === 'auth') showLogin('Неверный код доступа');
+    if (e.message === 'auth') showLogin(code ? 'Неверный код доступа' : '');
     else if (!me) { $('login').hidden = false; $('loginError').textContent = e.message; }
     else toast(e.message);
     return false;
@@ -251,11 +258,11 @@ function openCard(item){
   if (!d.open) d.showModal();
 }
 
-function openForm(item, names){
+function openForm(item, names, preset){
   const d = $('card'), isNew = !item;
   const inputs = {};
   const rows = names.map((f, n) => {
-    const input = el('input', {value: item ? item[f] : '', maxLength: 500});
+    const input = el('input', {value: item ? item[f] : (preset && preset[f]) || '', maxLength: 500});
     input.name = f; inputs[f] = input;
     const row = el('label', {textContent: f}, input);
     if ([F.kind,F.brand,F.state,F.place,F.user,F.hold].includes(f)) {
@@ -319,9 +326,30 @@ function onScan(text){
   closeScanner();
   resetFilters();
   if (found.length === 1) { $('q').value = ''; render(); openCard(found[0]); return; }
-  $('q').value = found.length ? found[0][F.qr] || raw : raw;
+  if (!found.length) { $('q').value = ''; render(); openUnknown(raw); return; }
+  $('q').value = found[0][F.qr] || raw;
   render();
-  toast(found.length ? 'Найдено несколько позиций с этим кодом' : 'Код не найден: ' + raw.slice(0,80));
+  toast('Найдено несколько позиций с этим кодом');
+}
+
+function openUnknown(raw){
+  const d = $('card');
+  // из ссылки берём последнюю часть, обычный номер оставляем как есть
+  const value = /^https?:\/\//i.test(raw) ? raw.split(/[\/?&=#]+/).filter(Boolean).pop() : raw;
+  const add = el('button', {type:'button', className:'primary',
+    textContent: me.guest ? 'Войти и добавить' : 'Добавить инструмент',
+    onclick(){
+      if (me.guest) { showLogin(); pendingScan = raw; }
+      else openForm(null, fields, {[F.qr]: value});
+    }});
+  d.replaceChildren(
+    el('h2', {textContent:'Инструмента нет в таблице'}),
+    el('dl', {}, el('dt', {textContent:'Код'}), el('dd', {textContent: value})),
+    el('div', {className:'actions'},
+      el('button', {type:'button', textContent:'Закрыть', onclick(){ d.close(); }}),
+      el('button', {type:'button', textContent:'Сканировать ещё', onclick(){ d.close(); openScanner(); }}),
+      me.role === 'edit' || me.guest ? add : null));
+  if (!d.open) d.showModal();
 }
 
 async function openScanner(){
@@ -360,19 +388,28 @@ function resetFilters(){
   $('filters').querySelectorAll('select').forEach(s => s.value = '');
   chip = ''; limit = PAGE;
 }
-$('login').onsubmit = ev => { ev.preventDefault(); code = $('code').value.trim().toLowerCase(); $('code').value = ''; $('loginError').textContent = 'Проверяю…'; load(); };
+$('login').onsubmit = ev => { ev.preventDefault(); session++; code = $('code').value.trim().toLowerCase(); $('code').value = ''; $('loginError').textContent = 'Проверяю…'; load(); };
 $('q').oninput = () => { limit = PAGE; render(); };
 $('reset').onclick = () => { $('q').value = ''; resetFilters(); render(); };
 $('more').onclick = () => { limit += PAGE; render(); };
 $('refresh').onclick = async () => { if (await load()) toast('Список обновлён'); };
-$('logout').onclick = () => showLogin();
+$('logout').onclick = () => {
+  const guest = me && me.guest;
+  pendingScan = ''; showLogin();
+  if (!guest) start();
+};
+$('guest').onclick = () => { pendingScan = ''; session++; code = ''; start(); };
 $('add').onclick = () => openForm(null, fields);
 $('scan').onclick = openScanner;
 $('scanClose').onclick = closeScanner;
 $('scanner').addEventListener('cancel', ev => { ev.preventDefault(); closeScanner(); });
 
+function start(){
+  $('login').hidden = false; $('loginError').textContent = 'Загружаю…';
+  load();
+}
 code = store.get();
-if (code) load(); else $('login').hidden = false;
+start();
 </script>
 </body>
 </html>
