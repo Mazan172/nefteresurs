@@ -4,61 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#17433a">
-<title>Имущество ЦОД Пахра</title>
+<meta name="theme-color" content="#1d2229">
+<title>Имущество · Нефтересурс</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 290'%3E%3Cpath d='M0 92 L160 0 L160 40 L40 109 L40 263 L0 286 Z' fill='%23FBC300'/%3E%3Cpath d='M60 120 L200 40 L200 210 L60 290 Z M90 141 L150 107 L150 190 L90 224 Z' fill='%231d2229' fill-rule='evenodd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#f3f5f4;--card:#fff;--text:#17201d;--muted:#5d6a66;--line:#d9dfdc;--accent:#17695a;--on:#fff;--head:#17433a}
-@media (prefers-color-scheme:dark){:root{--bg:#111614;--card:#1b2220;--text:#e7edea;--muted:#9aa8a3;--line:#303a37;--accent:#4fb8a1;--on:#08201a;--head:#12312a}}
+:root{
+  --yellow:#FBC300;--ink:#1d2229;--ink2:#2a313a;
+  --bg:#f2f3f5;--card:#fff;--text:#1d2229;--muted:#5b6571;--line:#dde0e5;--field:#fff;
+  --ok:#1b7a4a;--work:#1d6fb8;--fix:#a86300;--bad:#c0392b;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12161b;--card:#1b2027;--text:#e9ecef;--muted:#9aa4af;--line:#2d343d;--field:#12161b;
+  --ok:#47c58a;--work:#5aa9ec;--fix:#f0a63a;--bad:#ef6a5b}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:3px;padding:10px 14px;font-weight:500;transition:background .15s,border-color .15s,transform .05s}
+button:hover{border-color:var(--muted)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:700}
+button.primary:hover{background:#ffd23d;border-color:#ffd23d}
 button:disabled{opacity:.5;cursor:default}
-#scan{white-space:nowrap}
-input,select{width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-header{position:sticky;top:0;z-index:2;background:var(--head);color:#fff;padding:10px 16px}
-.wrap{max-width:980px;margin:0 auto}
-.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.top b{flex:1}
-.top small{opacity:.75}
-.top button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);padding:6px 10px;font-size:14px}
+#scan{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+#scan svg{width:18px;height:18px;flex:none}
+input,select{width:100%;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:3px;padding:10px 12px}
+select{cursor:pointer}
+.logo{flex:none;display:block}
+.mono{font-family:var(--mono)}
+
+/* Шапка */
+header{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:12px 16px 14px;border-bottom:3px solid var(--yellow);box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.brand b{display:block;font-weight:800;font-size:15px;letter-spacing:.09em;line-height:1.1}
+.brand span{display:block;font-size:12px;color:#aab3bd;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span span{display:inline;overflow:visible}
+.top button{background:transparent;color:#fff;border-color:rgba(255,255,255,.28);padding:6px 11px;font-size:13px}
+.top button:hover{border-color:var(--yellow);color:var(--yellow)}
 .search{display:flex;gap:8px}
-.search input{border:0}
-main{padding:12px 16px 90px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chips button{border-radius:99px;padding:5px 12px;font-size:14px}
-.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.count{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin:8px 0}
-.count button{padding:4px 10px;font-size:14px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
-.item{text-align:left;display:block;width:100%}
-.item .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
-.item .s{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.badge{font-size:12px;font-weight:600;white-space:nowrap;border-radius:99px;padding:2px 8px;border:1px solid currentColor;align-self:flex-start}
-.b-ok{color:var(--accent)}.b-work{color:#3b82c4}.b-fix{color:#c07a12}.b-bad{color:#d0453a}.b-other{color:var(--muted)}
-#more{display:block;margin:12px auto}
-#add{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
-dialog{width:min(560px,calc(100% - 24px));max-height:90dvh;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);padding:16px;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog h2{margin:0 0 12px;font-size:19px}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
-label input,label select{margin-top:3px;font-size:16px;color:var(--text)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px}
-dt{color:var(--muted);font-size:14px}dd{margin:0;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
-.error{color:#d0453a;margin:8px 0;min-height:1.4em}
-#login{max-width:360px;margin:60px auto;padding:0 16px}
-#reader{width:100%;min-height:240px;background:#000;border-radius:12px;overflow:hidden}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:5;max-width:90%}
+.search input{border:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:16px}
+.search input::placeholder{color:#7b8591}
+
+/* Список */
+main{padding:16px 16px 100px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chips button{padding:6px 12px;font-size:13px;font-family:var(--mono);letter-spacing:.02em}
+.chips button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:700}
+.count{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 10px}
+.count button{padding:5px 11px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--text)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.item{text-align:left;display:block;width:100%;padding:13px 14px 13px 16px;position:relative;box-shadow:0 1px 2px rgba(20,25,32,.05)}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.item:has(.b-ok)::before{background:var(--ok)}
+.item:has(.b-work)::before{background:var(--work)}
+.item:has(.b-fix)::before{background:var(--fix)}
+.item:has(.b-bad)::before{background:var(--bad)}
+.item:hover{border-color:var(--yellow);box-shadow:0 4px 14px rgba(20,25,32,.12)}
+.item .t{display:flex;justify-content:space-between;gap:10px;font-weight:700;line-height:1.3}
+.item .s{color:var(--muted);font-size:13px;overflow-wrap:anywhere;margin-top:2px}
+.item .s:nth-of-type(1){font-family:var(--mono);font-size:12px;margin-top:6px;color:var(--text);opacity:.85}
+.badge{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;padding:3px 7px;border:1px solid currentColor;border-radius:2px;align-self:flex-start}
+.b-ok{color:var(--ok)}.b-work{color:var(--work)}.b-fix{color:var(--fix)}.b-bad{color:var(--bad)}.b-other{color:var(--muted)}
+#more{display:block;margin:16px auto}
+#add{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:2;padding:13px 20px}
+
+/* Окна */
+dialog{width:min(580px,calc(100% - 24px));max-height:90dvh;border:0;border-top:4px solid var(--yellow);border-radius:3px;background:var(--bg);color:var(--text);padding:20px;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(14,18,23,.7)}
+dialog h2{margin:0 0 14px;font-size:20px;font-weight:800;line-height:1.25}
+label{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
+label input,label select{margin-top:5px;font:400 16px var(--sans);text-transform:none;letter-spacing:0;color:var(--text)}
+dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;margin:0 0 14px;background:var(--card);border:1px solid var(--line)}
+dt,dd{padding:8px 12px;border-bottom:1px solid var(--line)}
+dt:last-of-type,dd:last-of-type{border-bottom:0}
+dt{color:var(--muted);font:600 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding-top:10px}
+dd{margin:0;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.error{color:var(--bad);margin:8px 0;min-height:1.4em;font-size:14px}
+#reader{width:100%;min-height:240px;background:#000;border-radius:3px;overflow:hidden}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;background:var(--ink);color:#fff;border-left:4px solid var(--yellow);padding:11px 16px;border-radius:3px;z-index:5;max-width:90%;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+
+/* Вход */
+body:has(#login:not([hidden])){background:var(--ink)}
+#login{max-width:400px;margin:clamp(24px,9vh,90px) auto 0;padding:30px 26px 26px;background:var(--ink2);color:#fff;border-top:4px solid var(--yellow);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#login .brand{margin-bottom:26px}
+#login .brand b{font-size:17px}
+#login h1{margin:0 0 4px;font-size:24px;font-weight:800;line-height:1.2}
+#login p{margin:0 0 22px;color:#aab3bd;font-size:14px}
+#login label{color:#aab3bd}
+#login input{background:#fff;color:var(--ink);border:0;padding:12px 14px;font-family:var(--mono);letter-spacing:.06em}
+#login button{width:100%}
+#login button.primary{margin-top:2px;padding:13px}
+#login #guest{margin-top:10px;background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+#login #guest:hover{border-color:var(--yellow);color:var(--yellow)}
+#login .error{color:#ff8f82}
+@media (max-width:480px){.brand b{font-size:14px}main{padding-left:12px;padding-right:12px}header{padding-left:12px;padding-right:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 200 290"><path d="M0 92 L160 0 L160 40 L40 109 L40 263 L0 286 Z" fill="#FBC300"/><path d="M60 120 L200 40 L200 210 L60 290 Z M90 141 L150 107 L150 190 L90 224 Z" fill="#FFFFFF" fill-rule="evenodd"/></symbol></svg>
+
 <form id="login" hidden>
-  <h1>Имущество ЦОД Пахра</h1>
+  <div class="brand"><svg class="logo" width="30" height="43" viewBox="0 0 200 290" aria-hidden="true"><use href="#logo"/></svg>
+    <div><b>НЕФТЕРЕСУРС</b><span>Проектирование и строительство</span></div></div>
+  <h1>Учёт имущества</h1>
+  <p>ЦОД Пахра · инструмент и оборудование</p>
   <label>Код доступа<input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
   <button class="primary">Войти</button>
   <button id="guest" type="button">Смотреть без кода</button>
@@ -67,11 +128,13 @@ dt{color:var(--muted);font-size:14px}dd{margin:0;overflow-wrap:anywhere}
 
 <div id="app" hidden>
   <header><div class="wrap">
-    <div class="top"><b>Имущество</b><small id="who"></small>
+    <div class="top">
+      <div class="brand"><svg class="logo" width="26" height="38" viewBox="0 0 200 290" aria-hidden="true"><use href="#logo"/></svg>
+        <div><b>НЕФТЕРЕСУРС</b><span>Учёт имущества · <span id="who"></span></span></div></div>
       <button id="refresh" type="button">Обновить</button><button id="logout" type="button">Выйти</button></div>
     <div class="search">
       <input id="q" type="search" placeholder="Название, серийник, QR…" aria-label="Поиск">
-      <button id="scan" class="primary" type="button">Скан QR</button>
+      <button id="scan" class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Скан QR</button>
     </div>
   </div></header>
   <main class="wrap">
@@ -234,7 +297,7 @@ function render(){
     return b;
   }));
   const found = filtered();
-  $('count').textContent = 'Найдено: ' + found.length + ' из ' + items.length;
+  $('count').textContent = 'Найдено ' + found.length + ' / ' + items.length;
   $('list').replaceChildren(...found.slice(0, limit).map(i => el('button', {type:'button', className:'item', onclick(){ openCard(i); }},
     el('div', {className:'t'}, el('span', {textContent: [i[F.kind] || 'Без названия', i[F.brand], i[F.desc]].filter(Boolean).join(' ')}), badge(i[F.state])),
     el('div', {className:'s', textContent: 'QR ' + (i[F.qr] || '—') + ' · S/N ' + (i[F.serial] || '—')}),
