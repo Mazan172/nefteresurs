@@ -150,6 +150,77 @@ body:has(#login:not([hidden])){background:var(--ink)}
 #login .error{color:#ff8f82}
 @media (max-width:480px){.brand b{font-size:14px}main{padding-left:12px;padding-right:12px}header{padding-left:12px;padding-right:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- Админ-панель ---------- */
+#admin{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);overflow:hidden}
+#admin[open]{display:flex;flex-direction:column}
+.a-bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:var(--ink);color:#fff}
+.a-bar .brand{flex:1}
+.a-bar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.28);padding:7px 14px;font-size:13px}
+.a-bar button:hover{border-color:var(--yellow);color:var(--yellow)}
+.a-tabs{display:flex;gap:2px;padding:0 12px;background:var(--ink);border-bottom:3px solid var(--yellow);overflow-x:auto;flex:none}
+.a-tabs button{flex:none;border:0;border-radius:3px 3px 0 0;background:transparent;color:#aab3bd;padding:10px 14px;font-size:14px}
+.a-tabs button:hover{color:var(--yellow)}
+.a-tabs button[aria-selected=true]{background:var(--yellow);color:var(--ink);font-weight:700}
+.a-main{flex:1;overflow:auto;padding:16px 18px 40px}
+.a-wrap{max-width:1500px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--yellow);border-radius:3px;padding:12px 14px;text-align:left;display:block}
+button.tile:hover{border-color:var(--yellow)}
+.tile small{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tile b{display:block;font-size:30px;font-weight:800;line-height:1.2;margin-top:4px}
+.tile span{display:block;font-size:12px;color:var(--muted)}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:10px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px;min-width:0}
+.box.wide{grid-column:1/-1}
+.box h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.bar{display:grid;grid-template-columns:minmax(80px,38%) 1fr 44px;gap:10px;align-items:center;width:100%;border:0;background:transparent;padding:4px 2px;font-size:13px;text-align:left}
+.bar:hover{border:0;background:rgba(251,195,0,.16)}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:12px;background:var(--yellow);border-radius:0 3px 3px 0;min-width:2px}
+.bar b{font:700 12px var(--mono);text-align:right}
+.box .more{margin-top:8px;padding:5px 10px;font-size:12px}
+.days{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line)}
+.days button{flex:1;min-width:0;height:100%;border:0;border-radius:0;background:transparent;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
+.days button:hover{border:0;background:rgba(251,195,0,.16)}
+.days i{display:block;background:var(--yellow);border-radius:3px 3px 0 0;width:100%}
+.axis{display:flex;justify-content:space-between;font:600 11px var(--mono);color:var(--muted);margin-top:5px}
+.a-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:10px}
+.a-filters label{margin:0;flex:1 1 150px;max-width:240px}
+.a-filters label.grow{flex:3 1 220px;max-width:420px}
+.a-filters input,.a-filters select{padding:8px 10px;font-size:14px;margin-top:4px}
+.a-filters button,.a-filters summary{padding:8px 12px;font-size:13px}
+.a-info{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:var(--muted);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.a-info div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.a-info button{padding:5px 11px;font-size:12px;color:var(--text)}
+details.cols{position:relative}
+details.cols summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:3px;font-weight:500}
+details.cols>div{position:absolute;z-index:6;top:calc(100% + 4px);right:0;width:240px;max-height:320px;overflow:auto;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px 12px}
+@media (max-width:700px){details.cols>div{right:auto;left:0}}
+.tbl{overflow:auto;max-height:calc(100dvh - 270px);min-height:240px;background:var(--card);border:1px solid var(--line);border-radius:3px}
+.tbl table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+.tbl th{position:sticky;top:0;z-index:2;background:var(--ink2);color:#fff;text-align:left;padding:0;white-space:nowrap}
+.tbl th button{width:100%;border:0;border-radius:0;background:transparent;color:#fff;text-align:left;padding:10px 12px;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.tbl th button:hover,.tbl th[aria-sort] button{color:var(--yellow);border:0}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;max-width:300px;overflow-wrap:break-word}
+.tbl td b{white-space:nowrap}
+.a-main .error:empty{display:none}
+.a-tabs button{transition:none}
+.tbl td.nw{white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.tbl tbody tr:nth-child(even) td{background:rgba(127,135,145,.07)}
+.tbl tbody tr.click{cursor:pointer}
+.tbl tbody tr:hover td{background:rgba(251,195,0,.16)}
+.tbl td select,.tbl td input{padding:5px 8px;font-size:13px;min-width:150px}
+.tbl td button{padding:4px 9px;font-size:12px;white-space:nowrap}
+.tbl td .row-a{display:flex;gap:6px}
+.tbl .empty{padding:24px;color:var(--muted);text-align:center}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font:600 12px var(--mono);color:var(--muted);flex-wrap:wrap}
+.pager button{padding:6px 12px;font-size:13px;color:var(--text)}
+.tag{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--fix);border:1px solid currentColor;border-radius:2px;padding:2px 6px;white-space:nowrap}
+#admin fieldset{max-width:560px;background:var(--card)}
+#admin .roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px;align-items:start}
+#admin .roles .urow{margin:0}
+#toast{inset:auto auto 88px 50%;margin:0;border-width:0 0 0 4px;border-style:solid;border-color:var(--yellow)}
+@media (max-width:700px){.a-main{padding:12px 10px 30px}.a-bar{padding:10px 12px}.a-filters label{max-width:none;flex-basis:calc(50% - 8px)}.a-filters label.grow{flex-basis:100%}.tbl{max-height:70dvh}.tile b{font-size:24px}}
 /*HELP-CSS-START*//* ---------- Инструкция ---------- */
 :root{--tip:#eceef1}
 @media (prefers-color-scheme:dark){:root{--tip:#232a33}}
@@ -273,7 +344,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
       <button id="scan" class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Скан QR</button>
     </div>
     <div class="tools" id="tools" hidden>
-      <button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Аккаунты</button><button id="passBtn" type="button">Мой пароль</button>
+      <button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Админ-панель</button><button id="passBtn" type="button">Мой пароль</button>
     </div>
   </div></header>
   <main class="wrap">
@@ -288,6 +359,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
 
 <dialog id="card"></dialog>
 <dialog id="panel"></dialog>
+<dialog id="admin" aria-label="Админ-панель"></dialog>
 <dialog id="scanner">
   <h2>Наведите камеру на код</h2>
   <div id="reader"></div>
@@ -295,7 +367,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
   <label>Или снимите фото кода<input id="photo" type="file" accept="image/*" capture="environment"></label>
   <div class="actions"><button id="scanClose" type="button">Закрыть</button></div>
 </dialog>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" popover="manual"></div>
 <!--HELP-START--><dialog id="help" aria-label="Инструкция">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -372,7 +444,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
         <tr><td><b>Без входа</b></td><td>Искать, сканировать, фильтровать, открывать карточки. Менять ничего нельзя.</td><td>На странице входа кнопка «Смотреть без входа». Сервис откроется сам.</td></tr>
         <tr><td><b>Роль «Только просмотр»</b></td><td>То же самое, плюс журнал изменений.</td><td>Свой логин и пароль, кнопка «Войти».</td></tr>
         <tr><td><b>Роль «Редактор»</b></td><td>Всё, что выше, плюс менять состояние, место, пользователя и другие поля, добавлять новый инструмент и удалять позиции.</td><td>Свой логин и пароль, кнопка «Войти».</td></tr>
-        <tr><td><b>Администратор</b></td><td>Всё, что выше, плюс меню «Админ»: создавать аккаунты, менять имя и роль, выдавать новый пароль, удалять аккаунты, создавать свои роли с нужными правами.</td><td>Свой логин и пароль. Кнопка «Админ» под строкой поиска.</td></tr>
+        <tr><td><b>Администратор</b></td><td>Всё, что выше, плюс админ-панель: статистика, таблицы с датами и сортировкой, выдача, история, удалённые позиции, аккаунты и роли.</td><td>Свой логин и пароль. Кнопка «Админ-панель» под строкой поиска.</td></tr>
       </tbody>
     </table>
   </div>
@@ -419,7 +491,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
     <p>В карточке видны все данные позиции: вид, бренд, описание, номера, статус, состояние, место и пользователь. Колонки берутся из таблицы, поэтому новые колонки появятся в карточке сами.</p></div></div>
 
   <h2 class="h-h2 big" id="h-edit"><span class="h-num">2</span>Изменить состояние или место</h2>
-  <p class="h-intro">Для редакторов. Нужен вход по коду: у режима просмотра кнопок изменения нет.</p>
+  <p class="h-intro">Для редакторов. Нужен вход в аккаунт: без входа кнопок изменения нет.</p>
 
   <div class="h-step">
     <h3><span class="h-n">1</span>Откройте карточку позиции</h3>
@@ -447,7 +519,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
   </div>
 
   <div class="h-tip"><span class="h-tipic"><svg><use href="#i-edit"/></svg></span><div><b>Всё записывается в журнал</b>
-    <p>Каждое изменение попадает в лист «Журнал изменений» в таблице: дата, кто менял (по вашему коду), номер позиции, поле, что было и что стало. Если кто-то ошибся, прежнее значение легко найти там.</p></div></div>
+    <p>Каждое изменение попадает в лист «Журнал изменений» в таблице: дата, кто менял, номер позиции, поле, что было и что стало. Если кто-то ошибся, прежнее значение легко найти там.</p></div></div>
 
   <div class="h-tip"><span class="h-tipic"><svg><use href="#i-alert"/></svg></span><div><b>«Поле уже изменил кто-то другой»</b>
     <p>Так бывает, если коллега поправил ту же позицию раньше вас. Это защита от случайной перезаписи. Нажмите «Обновить» вверху, откройте позицию снова и повторите правку.</p></div></div>
@@ -499,7 +571,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
     <p>Перед удалением вся строка копируется в лист «Удалённые» в таблице: там видно, когда и кто удалил, и все данные позиции. В «Журнале изменений» остаётся запись «Удалена позиция». Чтобы вернуть, скопируйте строку обратно на лист «Имущество» или попросите ответственного за сервис.</p></div></div>
 
   <div class="h-tip"><span class="h-tipic"><svg><use href="#i-check"/></svg></span><div><b>Журнал и меню «Админ»</b>
-    <p>Кнопка «Журнал» под строкой поиска показывает, кто, когда и что менял, с поиском по имени, номеру и значению. Даты выдачи и возврата и «Кто последний брал» заполняются сами, когда меняется «Пользователь»: выдали человеку, и записались дата и его имя, вернули на склад, и записалась дата возврата. Меню «Админ» видят только администраторы: там аккаунты (создать, переименовать, сменить роль, выдать новый пароль, удалить) и роли с настраиваемыми правами.</p></div></div>
+    <p>Кнопка «Журнал» под строкой поиска показывает, кто, когда и что менял, с поиском по имени, номеру и значению. Даты выдачи и возврата и «Кто последний брал» заполняются сами, когда меняется «Пользователь»: выдали человеку, и записались дата и его имя, вернули на склад, и записалась дата возврата. «Админ-панель» видят только администраторы: обзор со статистикой, всё имущество таблицей, кто что держит и сколько дней, история изменений, удалённые позиции, аккаунты и роли. Таблицы сортируются нажатием на заголовок и выгружаются в CSV. Эта инструкция сама открывается при первом входе в аккаунт, потом её можно открыть кнопкой «?».</p></div></div>
 
   <h2 class="h-h2"><span class="h-ic"><svg><use href="#i-state"/></svg></span>Что значат состояния</h2>
   <div class="h-card">
@@ -519,13 +591,13 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
     <table class="h-table">
       <thead><tr><th>Что пишет сервис</th><th>Что делать</th></tr></thead>
       <tbody>
-        <tr><td><b>«Неверный логин или пароль»</b></td><td>Проверьте раскладку и Caps Lock. Забыли пароль: администратор в меню «Админ» выдаст новый.</td></tr>
+        <tr><td><b>«Неверный логин или пароль»</b></td><td>Проверьте раскладку и Caps Lock. Забыли пароль: администратор в админ-панели выдаст новый.</td></tr>
         <tr><td><b>«Нет связи с таблицей…»</b></td><td>Проверьте интернет и обновите страницу. Если не помогло, сообщите ответственному за сервис.</td></tr>
         <tr><td><b>«Камера недоступна…»</b></td><td>Разрешите камеру для сайта в настройках браузера, затем откройте сканер снова. Пока можно снять код на фото.</td></tr>
         <tr><td><b>«Инструмента нет в таблице»</b></td><td>Позиция новая, либо наклейка читается неверно. Проверьте код: если всё верно, добавьте инструмент.</td></tr>
         <tr><td><b>«Найдено несколько позиций с этим кодом»</b></td><td>Один QR записан у нескольких позиций. Откройте подборку «Дубли QR» и сообщите ответственному, чтобы исправил.</td></tr>
         <tr><td><b>«Поле … уже изменил кто-то другой»</b></td><td>Нажмите «Обновить», откройте позицию снова и повторите правку.</td></tr>
-        <tr><td><b>«Этот код даёт только просмотр»</b></td><td>Вы вошли кодом «Просмотр». Для правок нужен код редактора.</td></tr>
+        <tr><td><b>«У вашей роли нет такого права»</b></td><td>Ваша роль этого не разрешает. Если нужно, попросите администратора сменить роль.</td></tr>
         <tr><td><b>«Такой номер QR уже есть у позиции № …»</b></td><td>Инструмент уже внесён. Найдите позицию с этим номером и измените её, а не создавайте новую.</td></tr>
         <tr><td><b>«Позицию уже изменили…»</b></td><td>Пока вы смотрели окно удаления, коллега поправил эту позицию. Нажмите «Обновить», откройте карточку и убедитесь, что удаляете нужное.</td></tr>
         <tr><td><b>«Позиция не найдена»</b></td><td>Её уже удалили. Нажмите «Обновить»: она исчезнет из списка.</td></tr>
@@ -603,14 +675,17 @@ async function api(body){
 }
 
 function toast(text){
-  const t = $('toast'); t.textContent = text; t.hidden = false;
-  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.hidden = true, 3500);
+  const t = $('toast'); t.textContent = text;
+  // popover поднимает подсказку поверх открытых окон
+  const shown = on => { if (t.showPopover) { if (t.matches(':popover-open')) t.hidePopover(); if (on) t.showPopover(); } else t.hidden = !on; };
+  shown(true);
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => shown(false), 3500);
 }
 
 function showLogin(message){
   session++; items = []; me = null; token = ''; store.set('');
   $('pass').value = ''; $('panel').close();
-  closeScanner(); $('card').close();
+  closeScanner(); $('card').close(); $('admin').close(); $('help').close();
   $('q').value = ''; chip = ''; limit = PAGE;
   $('app').hidden = true; $('login').hidden = false; $('loginError').textContent = message || '';
 }
@@ -634,6 +709,7 @@ async function load(){
       if (can('update') || can('add')) onScan(text); else toast('У вашей роли нет прав на изменения');
     }
     if (me.temp) openPassword(true);
+    else if (me.help) openHelp(); // первый вход в аккаунт
     return true;
   } catch(e) {
     if (mine !== session) return false;
@@ -960,121 +1036,487 @@ async function openJournal(){
   catch(e){ fail(e, error); }
 }
 
-/* ----- Админ: аккаунты и роли ----- */
-let admin = {users:[], roles:[], perms:[]};
-async function openAdmin(tab, issuedText){
-  tab = tab || 'users';
-  const error = alertBox();
-  const body = el('div');
-  const issued = el('div', {className:'issued', hidden:true});
-  const show = (title, login, password) => {
-    issued.replaceChildren(el('p', {textContent:title + ' Передайте сотруднику, пароль больше нигде не показывается:'}),
-      el('code', {textContent:'логин: ' + login + '   пароль: ' + password}));
-    issued.hidden = false; issued.scrollIntoView({block:'nearest'});
-  };
-  const apply = d => { admin = d; draw(); };
-  const tabs = el('div', {className:'tabs'},
-    ...[['users','Аккаунты'],['roles','Роли']].map(([id,title]) => el('button', {type:'button', textContent:title, onclick(){ openAdmin(id); }}, )));
-  [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', String(['users','roles'][i] === tab)));
-  const roleName = id => (admin.roles.find(r => r.id === id) || {name:id}).name;
+/* ---------- Админ-панель ---------- */
+let admin = {users:[], roles:[], perms:[], journal:[], journalTotal:0, deleted:{header:[], rows:[]}};
+const adm = $('admin');
+const TABS = [['over','Обзор'],['items','Имущество'],['issued','Выдача'],['log','История'],['deleted','Удалённые'],['users','Аккаунты'],['roles','Роли']];
+const COL = {out:'Дата выдачи', back:'Дата возврата', last:'Кто последний брал'};
+const PER_PAGE = 100;
+const coll = new Intl.Collator('ru', {numeric:true, sensitivity:'base'});
+let view = {tab:'over', ready:false, state:{}, issued:null};
 
-  function drawUsers(){
-    const rows = admin.users.map(u => {
-      const self = u.login === me.login;
-      const role = el('select', {disabled:self}, ...admin.roles.map(r => new Option(r.name, r.id)));
-      role.setAttribute('aria-label', 'Роль ' + u.login); role.value = u.role;
-      role.onchange = async () => {
-        try { apply(await api({action:'updateUser', login:u.login, role:role.value})); toast('Роль изменена'); }
-        catch(e){ fail(e, error); draw(); }
-      };
-      const rename = el('button', {type:'button', textContent:'Имя', onclick(){
-        const input = el('input', {value:u.name}); input.setAttribute('aria-label', 'Имя ' + u.login);
-        const ok = el('button', {type:'button', className:'primary', textContent:'ОК'});
-        ok.onclick = async () => {
-          try { apply(await api({action:'updateUser', login:u.login, name:input.value})); toast('Имя изменено'); }
-          catch(e){ fail(e, error); }
-        };
-        line.replaceChildren(input, ok, el('button', {type:'button', textContent:'Отмена', onclick: draw})); input.focus();
-      }});
-      const reset = el('button', {type:'button', textContent:'Новый пароль', onclick: async () => {
-        const password = genPassword();
-        try { apply(await api({action:'resetPassword', login:u.login, password})); show('Пароль для «' + u.login + '» заменён.', u.login, password); }
-        catch(e){ fail(e, error); }
-      }});
-      const del = el('button', {type:'button', className:'danger', textContent:'Удалить', disabled:self});
-      del.onclick = async () => {
-        if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Точно удалить?'; setTimeout(() => { delete del.dataset.sure; del.textContent = 'Удалить'; }, 4000); return; }
-        try { apply(await api({action:'deleteUser', login:u.login})); toast('Аккаунт удалён'); }
-        catch(e){ fail(e, error); }
-      };
-      const line = el('div', {className:'a'}, role, rename, reset, del);
-      return el('div', {className:'urow'},
-        el('div', {className:'n'}, u.name, self ? el('span', {className:'badge-me', textContent:' (это вы)'}) : null, u.temp ? el('span', {className:'tag', textContent:'временный пароль'}) : null,
-          el('small', {textContent:u.login + (u.created ? ' · создан ' + u.created : '') + (u.by ? ' · ' + u.by : '')})),
-        line);
-    });
-    const name = el('input', {autocomplete:'off', placeholder:'Иванов Пётр'});
-    const login = el('input', {autocomplete:'off', autocapitalize:'off', spellcheck:false, placeholder:'ivanov'});
-    const pw = el('input', {autocomplete:'off', spellcheck:false}); pw.value = genPassword();
-    const newRole = el('select', {}, ...admin.roles.map(r => new Option(r.name, r.id)));
-    newRole.value = (admin.roles.find(r => r.id === 'view') || admin.roles[0] || {}).id;
-    const gen = el('button', {type:'button', textContent:'Придумать', onclick(){ pw.value = genPassword(); }});
-    const create = el('button', {type:'button', className:'primary', textContent:'Создать аккаунт'});
-    create.onclick = async () => {
-      create.disabled = true; error.textContent = '';
-      const l = login.value.trim().toLowerCase(), p = pw.value;
-      try { apply(await api({action:'createUser', name:name.value, login:l, password:p, role:newRole.value})); show('Аккаунт «' + l + '» создан.', l, p); }
-      catch(e){ fail(e, error, create); }
-    };
-    return [el('p', {className:'note', textContent:'Выданный пароль временный: при первом входе сайт попросит человека придумать свой.'}), ...rows,
-      el('fieldset', {}, el('legend', {textContent:'Новый аккаунт'}),
-        el('label', {}, 'Имя и фамилия', name), el('label', {}, 'Логин (от 3 символов)', login),
-        el('div', {className:'pwrow'}, el('label', {}, 'Временный пароль', pw), gen),
-        el('label', {}, 'Роль', newRole), create)];
-  }
-
-  function drawRoles(){
-    const rows = admin.roles.map(r => {
-      const boxes = admin.perms.map(p => {
-        const cb = el('input', {type:'checkbox', checked:r.perms.includes(p.id), disabled:r.system}); cb.value = p.id;
-        return el('label', {className:'check'}, cb, p.label);
-      });
-      const name = el('input', {value:r.name, disabled:r.system}); name.setAttribute('aria-label', 'Название роли');
-      const actions = el('div', {className:'a'});
-      if (r.system) actions.append(el('span', {className:'note', textContent:'Все права, включая это меню. Не меняется.'}));
-      else {
-        const save = el('button', {type:'button', className:'primary', textContent:'Сохранить'});
-        save.onclick = async () => {
-          try { apply(await api({action:'saveRole', id:r.id, name:name.value, perms:boxes.map(b => b.firstChild).filter(c => c.checked).map(c => c.value)})); toast('Роль сохранена'); }
-          catch(e){ fail(e, error); }
-        };
-        const del = el('button', {type:'button', className:'danger', textContent:'Удалить', disabled:r.count > 0, title: r.count ? 'Сначала переведите аккаунты на другую роль' : ''});
-        del.onclick = async () => {
-          if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Точно удалить?'; setTimeout(() => { delete del.dataset.sure; del.textContent = 'Удалить'; }, 4000); return; }
-          try { apply(await api({action:'deleteRole', id:r.id})); toast('Роль удалена'); } catch(e){ fail(e, error); }
-        };
-        actions.append(save, del);
-      }
-      return el('div', {className:'urow'}, el('div', {className:'n'}, name, el('small', {textContent:'Аккаунтов с этой ролью: ' + r.count})), ...boxes, actions);
-    });
-    const name = el('input', {autocomplete:'off', placeholder:'Например, Кладовщик'});
-    const boxes = admin.perms.map(p => { const cb = el('input', {type:'checkbox'}); cb.value = p.id; return el('label', {className:'check'}, cb, p.label); });
-    const create = el('button', {type:'button', className:'primary', textContent:'Создать роль'});
-    create.onclick = async () => {
-      create.disabled = true; error.textContent = '';
-      try { apply(await api({action:'saveRole', name:name.value, perms:boxes.map(b => b.firstChild).filter(c => c.checked).map(c => c.value)})); toast('Роль создана'); }
-      catch(e){ fail(e, error, create); }
-    };
-    return [el('p', {className:'note', textContent:'Роль — набор прав. Назначается аккаунтам на вкладке «Аккаунты».'}), ...rows,
-      el('fieldset', {}, el('legend', {textContent:'Новая роль'}), el('label', {}, 'Название', name), ...boxes, create)];
-  }
-  function draw(){ body.replaceChildren(...(tab === 'roles' ? drawRoles() : drawUsers())); }
-
-  openPanel(el('h2', {textContent:'Админ'}), tabs, issued, body, error, el('div', {className:'actions'}, closeBtn()));
-  error.textContent = 'Загружаю…';
-  try { apply(await api({action:'users'})); error.textContent = ''; }
-  catch(e){ fail(e, error); }
+/* ----- Даты ----- */
+function parseDate(v){
+  const s = String(v || '').trim();
+  let m = s.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4}|\d{2})(?:\D+(\d{1,2}):(\d{2}))?/), y, mo, d;
+  if (m) { d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000; }
+  else if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else return null;
+  const t = Date.UTC(y, mo - 1, d, +(m[4] || 0), +(m[5] || 0));
+  return new Date(t).getUTCDate() === d && mo >= 1 && mo <= 12 ? t : null;
 }
+const DAY = 86400000;
+// «Сегодня» по Москве: так же даты пишет скрипт
+const today = () => Math.floor((Date.now() + 3 * 3600000) / DAY) * DAY;
+const dayText = t => { const d = new Date(t); return [d.getUTCDate(), d.getUTCMonth() + 1].map(n => String(n).padStart(2,'0')).join('.') + '.' + d.getUTCFullYear(); };
+const inPeriod = (value, from, to) => {
+  if (!from && !to) return true;
+  const t = parseDate(value);
+  if (t === null) return false;
+  return (!from || t >= Date.parse(from)) && (!to || t < Date.parse(to) + DAY);
+};
+const onStore = v => !v || /^склад/i.test(v.trim());
+
+/* ----- Таблица с сортировкой, страницами и выгрузкой ----- */
+const col = (title, get, extra) => Object.assign({title, get}, extra);
+const dateCol = (title, get, extra) => col(title, get, Object.assign({date:true, cls:'nw'}, extra));
+const numCol = (title, get, extra) => col(title, get, Object.assign({num:true, cls:'nw'}, extra));
+
+function sortRows(rows, c, dir){
+  const key = r => {
+    const v = c.get(r);
+    if (v === '' || v === null || v === undefined) return null;
+    if (c.date) return parseDate(v);
+    if (c.num) return Number(v);
+    return String(v);
+  };
+  return rows.map(r => [key(r), r]).sort((a, b) => {
+    if (a[0] === null || b[0] === null) return (a[0] === null) - (b[0] === null); // пустые всегда в конце
+    return dir * (typeof a[0] === 'number' ? a[0] - b[0] : coll.compare(a[0], b[0]));
+  }).map(x => x[1]);
+}
+
+function download(name, cols, rows){
+  const cell = v => {
+    let s = String(v === null || v === undefined ? '' : v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s; // Excel не должен выполнять это как формулу
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const text = '﻿' + [cols.map(c => cell(c.title)).join(';'), ...rows.map(r => cols.map(c => cell(c.get(r))).join(';'))].join('\r\n');
+  const a = el('a', {href: URL.createObjectURL(new Blob([text], {type:'text/csv;charset=utf-8'})), download: name + ' ' + dayText(today()) + '.csv'});
+  adm.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* st хранит сортировку и страницу, чтобы они не сбрасывались при перерисовке */
+function makeTable({cols, rows, st, name, onRow, extra}){
+  const box = el('div');
+  function draw(keepScroll){
+    const old = box.querySelector('.tbl'), pos = old && keepScroll ? [old.scrollLeft, old.scrollTop] : null;
+    const list = rows();
+    const c = cols.find(x => x.title === st.sort);
+    const sorted = c ? sortRows(list, c, st.dir) : list;
+    const pages = Math.max(1, Math.ceil(sorted.length / PER_PAGE));
+    st.page = Math.min(st.page || 0, pages - 1);
+    const head = el('tr', {}, ...cols.map(x => {
+      const on = st.sort === x.title;
+      const th = el('th', {}, el('button', {type:'button', textContent: x.title + (on ? (st.dir > 0 ? ' ▲' : ' ▼') : ''), onclick(){
+        if (on) st.dir = -st.dir; else { st.sort = x.title; st.dir = x.date || x.num ? -1 : 1; }
+        st.page = 0; draw(true);
+      }}));
+      if (on) th.setAttribute('aria-sort', st.dir > 0 ? 'ascending' : 'descending');
+      return th;
+    }));
+    const body = sorted.slice(st.page * PER_PAGE, (st.page + 1) * PER_PAGE).map(r => {
+      const tr = el('tr', {}, ...cols.map(x => el('td', {className: x.cls || ''}, x.render ? x.render(r) : String(x.get(r) === 0 ? 0 : x.get(r) || '—'))));
+      if (onRow) { tr.className = 'click'; tr.tabIndex = 0; tr.onclick = () => onRow(r); tr.onkeydown = ev => { if (ev.key === 'Enter') onRow(r); }; }
+      return tr;
+    });
+    const table = el('div', {className:'tbl'}, el('table', {}, el('thead', {}, head), el('tbody', {}, ...body)),
+      sorted.length ? null : el('div', {className:'empty', textContent:'Ничего не найдено'}));
+    const go = n => { st.page = n; draw(); };
+    box.replaceChildren(
+      el('div', {className:'a-info'}, el('span', {textContent:'Строк: ' + sorted.length}),
+        el('div', {}, ...(extra || []), name ? el('button', {type:'button', textContent:'Скачать CSV', onclick(){ download(name, cols, sorted); }}) : null)),
+      table,
+      pages > 1 ? el('div', {className:'pager'},
+        el('button', {type:'button', textContent:'← Назад', disabled: st.page === 0, onclick(){ go(st.page - 1); }}),
+        el('span', {textContent:'Страница ' + (st.page + 1) + ' из ' + pages}),
+        el('button', {type:'button', textContent:'Дальше →', disabled: st.page === pages - 1, onclick(){ go(st.page + 1); }})) : '');
+    if (pos) { table.scrollLeft = pos[0]; table.scrollTop = pos[1]; }
+  }
+  draw();
+  box.redraw = draw;
+  return box;
+}
+
+/* ----- Поля фильтров ----- */
+const state = (tab, init) => view.state[tab] || (view.state[tab] = Object.assign({q:'', page:0}, init));
+function field(title, st, key, input, change){
+  input.value = st[key] || '';
+  if (input.tagName === 'SELECT' && input.selectedIndex < 0) input.value = st[key] = '';
+  input[input.tagName === 'SELECT' || input.type === 'date' ? 'onchange' : 'oninput'] = () => { st[key] = input.value; st.page = 0; change(); };
+  return el('label', {className: key === 'q' ? 'grow' : ''}, title, input);
+}
+const select = (all, list) => el('select', {}, new Option(all, ''), ...list.map(v => new Option(v, v)));
+const matches = (q, parts) => { const t = lower(parts.join(' ')); return lower(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); };
+const uniq = list => [...new Set(list.filter(Boolean))].sort(coll.compare);
+
+/* Когда позицию добавили и когда последний раз меняли: берётся из журнала (он идёт от новых к старым) */
+function history(){
+  const map = {};
+  admin.journal.forEach(r => {
+    if (!r.id) return;
+    const h = map[r.id] || (map[r.id] = {changed:r.t, who:r.who, added:''});
+    if (r.field === 'Новая позиция') h.added = r.t;
+  });
+  return map;
+}
+
+function itemCols(){
+  const h = history();
+  const of = (i, k) => (h[i.id] || {})[k] || '';
+  return [numCol('№', i => i.id),
+    ...fields.map(f => {
+      if (/дата/i.test(f)) return dateCol(f, i => i[f]);
+      if (f === F.state) return col(f, i => i[f], {render: i => badge(i[f])});
+      return col(f, i => i[f], [F.qr, F.serial, F.num].includes(f) ? {cls:'nw'} : {});
+    }),
+    dateCol('Добавлено', i => of(i,'added')), dateCol('Изменено', i => of(i,'changed')), col('Кто изменил', i => of(i,'who'))];
+}
+
+const hidden = {
+  get(){ try { return JSON.parse(localStorage.getItem('inv-cols') || '[]'); } catch(e) { return []; } },
+  set(v){ try { localStorage.setItem('inv-cols', JSON.stringify(v)); } catch(e) {} }
+};
+
+/* ----- Обзор ----- */
+function goItems(patch){
+  view.state.items = Object.assign({q:'', page:0, sort:'№', dir:1}, patch);
+  openTab('items');
+}
+
+function drawOverview(){
+  const count = test => items.filter(test).length;
+  const share = n => items.length ? Math.round(n / items.length * 100) + '% от всех' : '';
+  const tile = (title, n, note, onclick) => el(onclick ? 'button' : 'div', Object.assign({className:'tile'}, onclick ? {type:'button', onclick} : {}),
+    el('small', {textContent:title}), el('b', {textContent:String(n)}), el('span', {textContent:note || ' '}));
+  const issued = count(i => !onStore(i[F.user]));
+  const tiles = el('div', {className:'tiles'},
+    tile('Всего позиций', items.length, 'в таблице', () => goItems({})),
+    tile('Выдано', issued, share(issued), () => openTab('issued')),
+    ...['Ремонт','Сломан'].map(s => tile(s, count(i => i[F.state] === s), share(count(i => i[F.state] === s)), () => goItems({[F.state]:s}))),
+    ...Object.entries(CHIPS).map(([key,[title,test]]) => tile(title, count(test), share(count(test)), () => goItems({chip:key}))),
+    tile('Удалено', admin.deleted.rows.length, 'за всё время', () => openTab('deleted')),
+    tile('Аккаунтов', admin.users.length, 'в системе', () => openTab('users')));
+
+  const bars = (title, pairs, onclick, wide) => {
+    const box = el('section', {className:'box'}, el('h3', {textContent:title}));
+    const max = Math.max(1, ...pairs.map(p => p[1]));
+    const list = el('div');
+    let all = false;
+    const more = el('button', {type:'button', className:'more', onclick(){ all = !all; draw(); }});
+    function draw(){
+      list.replaceChildren(...pairs.slice(0, all ? pairs.length : 8).map(([name, n]) => {
+        const line = el('i'); line.style.width = (n / max * 100) + '%';
+        return el('button', {type:'button', className:'bar', title: name + ': ' + n, onclick(){ onclick(name); }},
+          el('span', {textContent: name || '(не указано)'}), el('div', {}, line), el('b', {textContent:String(n)}));
+      }));
+      more.hidden = pairs.length <= 8;
+      more.textContent = all ? 'Свернуть' : 'Показать все (' + pairs.length + ')';
+    }
+    draw();
+    box.append(list, more);
+    if (!pairs.length) box.append(el('p', {className:'note', textContent:'Данных пока нет'}));
+    return box;
+  };
+  const group = (list, get) => {
+    const map = new Map();
+    list.forEach(x => { const k = get(x) || ''; map.set(k, (map.get(k) || 0) + 1); });
+    return [...map].sort((a, b) => b[1] - a[1] || coll.compare(a[0], b[0]));
+  };
+  const by = (title, f) => bars(title, group(items, i => i[f]), v => goItems({[f]: v || '\u0000'}));
+
+  const perDay = {};
+  admin.journal.forEach(r => { const t = parseDate(r.t); if (t !== null) { const d = Math.floor(t / DAY) * DAY; perDay[d] = (perDay[d] || 0) + 1; } });
+  const days = Array.from({length:30}, (_, n) => today() - (29 - n) * DAY);
+  const max = Math.max(1, ...days.map(d => perDay[d] || 0));
+  const total = days.reduce((s, d) => s + (perDay[d] || 0), 0);
+  const chart = el('section', {className:'box wide'},
+    el('h3', {textContent:'Изменения за 30 дней: ' + total + ' · максимум за день: ' + (total ? max : 0)}),
+    el('div', {className:'days'}, ...days.map(d => {
+      const n = perDay[d] || 0, line = el('i');
+      line.style.height = n ? Math.max(3, n / max * 100) + '%' : '0';
+      const iso = new Date(d).toISOString().slice(0,10);
+      const b = el('button', {type:'button', title: dayText(d) + ': ' + n, onclick(){ view.state.log = {q:'', page:0, sort:'Дата', dir:-1, from:iso, to:iso}; openTab('log'); }}, line);
+      b.setAttribute('aria-label', dayText(d) + ': изменений ' + n);
+      return b;
+    })),
+    el('div', {className:'axis'}, el('span', {textContent:dayText(days[0])}), el('span', {textContent:dayText(days[29])})));
+
+  const since = today() - 29 * DAY;
+  return [tiles, el('div', {className:'panels'}, chart,
+    by('По состоянию', F.state), by('По виду имущества', F.kind), by('По месту', F.place),
+    by('У кого сейчас', F.user), by('По бренду', F.brand),
+    bars('Кто больше менял за 30 дней', group(admin.journal.filter(r => parseDate(r.t) >= since), r => r.who),
+      who => { view.state.log = {q:'', page:0, sort:'Дата', dir:-1, who, from:new Date(since).toISOString().slice(0,10)}; openTab('log'); }))];
+}
+
+/* ----- Имущество ----- */
+function drawItems(){
+  const st = state('items', {sort:'№', dir:1});
+  const all = itemCols();
+  const off = hidden.get();
+  const dates = all.filter(c => c.date);
+  let table;
+  const rows = () => {
+    const byDate = dates.find(c => c.title === st.dateCol) || dates[0];
+    return items.filter(i =>
+      FILTERS.every(([f]) => !st[f] || i[f] === (st[f] === '\u0000' ? '' : st[f])) &&
+      (!st.chip || CHIPS[st.chip][1](i)) &&
+      (!byDate || inPeriod(byDate.get(i), st.from, st.to)) &&
+      matches(st.q, all.map(c => c.get(i))));
+  };
+  const change = () => table.redraw();
+  const build = () => makeTable({cols: all.filter(c => !off.includes(c.title)), rows, st, name:'Имущество', onRow: openCard});
+  const filters = el('div', {className:'a-filters'},
+    field('Поиск по всем полям', st, 'q', el('input', {type:'search', placeholder:'Название, серийник, QR, кто…'}), change),
+    ...FILTERS.map(([f, title]) => {
+      const s = select('все', uniq(items.map(i => i[f])));
+      if (items.some(i => !i[f])) s.append(new Option('(не указано)', '\u0000'));
+      return field(title, st, f, s, change);
+    }),
+    (() => { const s = el('select', {}, ...Object.entries(CHIPS).map(([k,[t]]) => new Option(t, k))); s.prepend(new Option('все', '')); return field('Подборка', st, 'chip', s, change); })());
+  if (dates.length) {
+    st.dateCol = st.dateCol || dates[0].title;
+    filters.append(
+      field('Период по дате', st, 'dateCol', el('select', {}, ...dates.map(c => new Option(c.title, c.title))), change),
+      field('С', st, 'from', el('input', {type:'date'}), change),
+      field('По', st, 'to', el('input', {type:'date'}), change));
+  }
+  const cols = el('details', {className:'cols'}, el('summary', {textContent:'Колонки'}), el('div', {}, ...all.map(c => {
+    const cb = el('input', {type:'checkbox', checked: !off.includes(c.title), onchange(){
+      const n = off.indexOf(c.title);
+      if (cb.checked && n >= 0) off.splice(n, 1); else if (!cb.checked && n < 0) off.push(c.title);
+      hidden.set(off);
+      const next = build(); table.replaceWith(next); table = next;
+    }});
+    return el('label', {className:'check'}, cb, c.title);
+  })));
+  filters.append(cols, el('button', {type:'button', textContent:'Сбросить', onclick(){ delete view.state.items; openTab('items'); }}));
+  table = build();
+  return [filters, table];
+}
+
+/* ----- Выдача ----- */
+function drawIssued(){
+  const st = state('issued', {sort:'Дней на руках', dir:-1});
+  const out = items.filter(i => !onStore(i[F.user]));
+  const days = i => { const t = parseDate(i[COL.out]); return t === null ? '' : Math.max(0, Math.round((today() - Math.floor(t / DAY) * DAY) / DAY)); };
+  const cols = [col('Кто', i => i[F.user]), numCol('№', i => i.id),
+    col('Позиция', i => [i[F.kind], i[F.brand], i[F.desc]].filter(Boolean).join(' ')),
+    col('QR', i => i[F.qr], {cls:'nw'}), col('Серийный номер', i => i[F.serial], {cls:'nw'}),
+    dateCol('Дата выдачи', i => i[COL.out] || ''), numCol('Дней на руках', days),
+    col('Место', i => i[F.place]), col('Состояние', i => i[F.state], {render: i => badge(i[F.state])})];
+  let table;
+  const change = () => table.redraw();
+  const filters = el('div', {className:'a-filters'},
+    field('Поиск', st, 'q', el('input', {type:'search', placeholder:'Фамилия, инструмент, номер…'}), change),
+    field('Кто', st, 'who', select('все (' + uniq(out.map(i => i[F.user])).length + ')', uniq(out.map(i => i[F.user]))), change),
+    field('Держат не меньше, дней', st, 'min', el('input', {type:'number', min:0, inputMode:'numeric'}), change));
+  table = makeTable({cols, st, name:'Выдача', onRow: openCard, rows: () => out.filter(i =>
+    (!st.who || i[F.user] === st.who) && (!st.min || (days(i) !== '' && days(i) >= +st.min)) && matches(st.q, cols.map(c => c.get(i))))});
+  return [el('p', {className:'note', textContent:'Всё, что сейчас не на складе: в колонке «Пользователь» стоит человек. Если даты выдачи нет, число дней неизвестно.'}), filters, table];
+}
+
+/* ----- История ----- */
+function drawLog(){
+  const st = state('log', {sort:'Дата', dir:-1});
+  const byId = new Map(items.map(i => [i.id, i]));
+  const cols = [dateCol('Дата', r => r.t), col('Кто', r => r.who), numCol('№', r => r.id),
+    col('Позиция', r => { const i = byId.get(r.id); return i ? [i[F.kind], i[F.brand]].filter(Boolean).join(' ') : ''; }),
+    col('Что изменено', r => r.field), col('Было', r => r.was), col('Стало', r => r.now)];
+  let table;
+  const change = () => table.redraw();
+  const quick = (title, n) => el('button', {type:'button', textContent:title, onclick(){
+    st.from = n === null ? '' : new Date(today() - n * DAY).toISOString().slice(0,10); st.to = ''; st.page = 0; openTab('log');
+  }});
+  const filters = el('div', {className:'a-filters'},
+    field('Поиск', st, 'q', el('input', {type:'search', placeholder:'Кто, №, поле, значение…'}), change),
+    field('Кто', st, 'who', select('все', uniq(admin.journal.map(r => r.who))), change),
+    field('Что изменено', st, 'what', select('всё', uniq(admin.journal.map(r => r.field))), change),
+    field('С', st, 'from', el('input', {type:'date'}), change),
+    field('По', st, 'to', el('input', {type:'date'}), change),
+    quick('Сегодня', 0), quick('7 дней', 6), quick('30 дней', 29), quick('Всё время', null));
+  table = makeTable({cols, st, name:'История', onRow: r => { const i = byId.get(r.id); if (i) openCard(i); else toast(r.id ? 'Этой позиции уже нет в таблице' : 'Запись не про позицию'); },
+    rows: () => admin.journal.filter(r => (!st.who || r.who === st.who) && (!st.what || r.field === st.what) && inPeriod(r.t, st.from, st.to) && matches(st.q, cols.map(c => c.get(r))))});
+  const cut = admin.journalTotal > admin.journal.length;
+  return [cut ? el('p', {className:'note', textContent:'Показаны последние ' + admin.journal.length + ' записей из ' + admin.journalTotal + '. Остальные лежат в листе «Журнал изменений».'}) : '', filters, table];
+}
+
+/* ----- Удалённые ----- */
+function drawDeleted(){
+  const st = state('deleted', {sort:'Удалено', dir:-1});
+  const {header, rows} = admin.deleted;
+  if (!rows.length) return [el('p', {className:'note', textContent:'Удалённых позиций пока нет.'})];
+  const cols = header.map((h, n) => {
+    const get = r => r[n] || '';
+    if (n === 0 || /дата/i.test(h)) return dateCol(h, get);
+    return n === 2 ? numCol('№', get) : col(h || '—', get);
+  });
+  let table;
+  const filters = el('div', {className:'a-filters'}, field('Поиск', st, 'q', el('input', {type:'search', placeholder:'Кто удалил, номер, название…'}), () => table.redraw()));
+  table = makeTable({cols, st, name:'Удалённые', rows: () => rows.filter(r => matches(st.q, r))});
+  return [el('p', {className:'note', textContent:'Чтобы вернуть позицию, скопируйте строку из листа «Удалённые» обратно в лист «Имущество».'}), filters, table];
+}
+
+/* ----- Аккаунты ----- */
+const roleName = id => (admin.roles.find(r => r.id === id) || {name:id}).name;
+async function act(body, done){
+  try {
+    const d = await api(body);
+    Object.assign(admin, {users:d.users, roles:d.roles, perms:d.perms});
+    openTab(view.tab);
+    if (done) done();
+  } catch(e) { fail(e, view.error); }
+}
+const twice = (button, title, run) => button.onclick = () => {
+  if (!button.dataset.sure) { button.dataset.sure = '1'; button.textContent = 'Точно?'; setTimeout(() => { delete button.dataset.sure; button.textContent = title; }, 4000); return; }
+  run();
+};
+
+function drawUsers(){
+  const st = state('users', {sort:'Имя', dir:1});
+  const changes = {}, lastChange = {};
+  admin.journal.forEach(r => { changes[r.who] = (changes[r.who] || 0) + 1; if (!lastChange[r.who]) lastChange[r.who] = r.t; });
+  const name = u => {
+    const self = me && u.login === me.login;
+    const box = el('div', {}, el('b', {textContent:u.name}), self ? el('span', {className:'badge-me', textContent:' (это вы)'}) : null, ' ',
+      el('button', {type:'button', textContent:'✎', title:'Изменить имя', onclick(){
+        const input = el('input', {value:u.name}); input.setAttribute('aria-label', 'Имя ' + u.login);
+        const save = () => act({action:'updateUser', login:u.login, name:input.value}, () => toast('Имя изменено'));
+        input.onkeydown = ev => { if (ev.key === 'Enter') save(); };
+        box.replaceChildren(input, el('div', {className:'row-a'}, el('button', {type:'button', className:'primary', textContent:'ОК', onclick:save}),
+          el('button', {type:'button', textContent:'Отмена', onclick(){ openTab('users'); }})));
+        input.focus();
+      }}));
+    return box;
+  };
+  const role = u => {
+    const s = el('select', {disabled: !!me && u.login === me.login}, ...admin.roles.map(r => new Option(r.name, r.id)));
+    s.setAttribute('aria-label', 'Роль ' + u.login); s.value = u.role;
+    s.onchange = () => act({action:'updateUser', login:u.login, role:s.value}, () => toast('Роль изменена'));
+    return s;
+  };
+  const actions = u => {
+    const reset = el('button', {type:'button', textContent:'Новый пароль'});
+    twice(reset, 'Новый пароль', () => {
+      const password = genPassword();
+      act({action:'resetPassword', login:u.login, password}, () => issue('Пароль для «' + u.login + '» заменён.', u.login, password));
+    });
+    const del = el('button', {type:'button', className:'danger', textContent:'Удалить', disabled: !!me && u.login === me.login});
+    twice(del, 'Удалить', () => act({action:'deleteUser', login:u.login}, () => toast('Аккаунт удалён')));
+    return el('div', {className:'row-a'}, reset, del);
+  };
+  const cols = [col('Имя', u => u.name, {render:name}), col('Логин', u => u.login, {cls:'nw'}),
+    col('Роль', u => roleName(u.role), {render:role}),
+    dateCol('Последний вход', u => u.lastLogin || ''), dateCol('Был на сайте', u => u.lastSeen || ''),
+    numCol('Входов', u => u.logins || 0), numCol('Изменений', u => changes[u.name] || 0), dateCol('Последнее изменение', u => lastChange[u.name] || ''),
+    col('Пароль', u => u.temp ? 'временный' : 'свой', {render: u => u.temp ? el('span', {className:'tag', textContent:'временный'}) : 'свой'}),
+    dateCol('Пароль сменён', u => u.passChanged || ''), dateCol('Инструкция открыта', u => u.seenHelp || ''),
+    dateCol('Создан', u => u.created || ''), col('Кем создан', u => u.by),
+    col('Действия', () => '', {render:actions})];
+
+  const fullName = el('input', {autocomplete:'off', placeholder:'Иванов Пётр'});
+  const login = el('input', {autocomplete:'off', autocapitalize:'off', spellcheck:false, placeholder:'ivanov'});
+  const pw = el('input', {autocomplete:'off', spellcheck:false}); pw.value = genPassword();
+  const newRole = el('select', {}, ...admin.roles.map(r => new Option(r.name, r.id)));
+  newRole.value = (admin.roles.find(r => r.id === 'view') || admin.roles[0] || {}).id;
+  const create = el('button', {type:'button', className:'primary', textContent:'Создать аккаунт', onclick(){
+    const l = login.value.trim().toLowerCase(), p = pw.value;
+    view.error.textContent = '';
+    act({action:'createUser', name:fullName.value, login:l, password:p, role:newRole.value}, () => issue('Аккаунт «' + l + '» создан.', l, p));
+  }});
+  const issued = el('div', {className:'issued', hidden: !view.issued});
+  if (view.issued) issued.replaceChildren(el('p', {textContent:view.issued[0] + ' Передайте сотруднику, пароль больше нигде не показывается:'}),
+    el('code', {textContent:'логин: ' + view.issued[1] + '   пароль: ' + view.issued[2]}));
+  return [issued, makeTable({cols, st, rows: () => admin.users}),
+    el('p', {className:'note', textContent:'Даты входов считаются с момента обновления скрипта до версии 7. «Изменений» считается по имени в журнале.'}),
+    el('fieldset', {}, el('legend', {textContent:'Новый аккаунт'}),
+      el('label', {}, 'Имя и фамилия', fullName), el('label', {}, 'Логин (от 3 символов)', login),
+      el('div', {className:'pwrow'}, el('label', {}, 'Временный пароль', pw), el('button', {type:'button', textContent:'Придумать', onclick(){ pw.value = genPassword(); }})),
+      el('label', {}, 'Роль', newRole), create)];
+}
+function issue(title, login, password){
+  view.issued = [title, login, password]; openTab('users'); view.main.scrollTop = 0;
+}
+
+/* ----- Роли ----- */
+function drawRoles(){
+  const checks = (selected, disabled) => admin.perms.map(p => {
+    const cb = el('input', {type:'checkbox', checked:selected.includes(p.id), disabled}); cb.value = p.id;
+    return el('label', {className:'check'}, cb, p.label);
+  });
+  const picked = boxes => boxes.map(b => b.firstChild).filter(c => c.checked).map(c => c.value);
+  const rows = admin.roles.map(r => {
+    const boxes = checks(r.perms, r.system);
+    const name = el('input', {value:r.name, disabled:r.system}); name.setAttribute('aria-label', 'Название роли');
+    const actions = el('div', {className:'a'});
+    if (r.system) actions.append(el('span', {className:'note', textContent:'Все права, включая это меню. Не меняется.'}));
+    else {
+      const del = el('button', {type:'button', className:'danger', textContent:'Удалить', disabled:r.count > 0, title: r.count ? 'Сначала переведите аккаунты на другую роль' : ''});
+      twice(del, 'Удалить', () => act({action:'deleteRole', id:r.id}, () => toast('Роль удалена')));
+      actions.append(el('button', {type:'button', className:'primary', textContent:'Сохранить',
+        onclick(){ act({action:'saveRole', id:r.id, name:name.value, perms:picked(boxes)}, () => toast('Роль сохранена')); }}), del);
+    }
+    return el('div', {className:'urow'}, el('div', {className:'n'}, name, el('small', {textContent:'Аккаунтов с этой ролью: ' + r.count})), ...boxes, actions);
+  });
+  const name = el('input', {autocomplete:'off', placeholder:'Например, Кладовщик'});
+  const boxes = checks([], false);
+  return [el('p', {className:'note', textContent:'Роль — набор прав. Назначается аккаунтам на вкладке «Аккаунты».'}), el('div', {className:'roles'}, ...rows),
+    el('fieldset', {}, el('legend', {textContent:'Новая роль'}), el('label', {}, 'Название', name), ...boxes,
+      el('button', {type:'button', className:'primary', textContent:'Создать роль',
+        onclick(){ view.error.textContent = ''; act({action:'saveRole', name:name.value, perms:picked(boxes)}, () => toast('Роль создана')); }}))];
+}
+
+/* ----- Каркас ----- */
+const DRAW = {over:drawOverview, items:drawItems, issued:drawIssued, log:drawLog, deleted:drawDeleted, users:drawUsers, roles:drawRoles};
+function openTab(tab){
+  const same = view.tab === tab, top = view.main.scrollTop;
+  if (!same) view.issued = null; // выданный пароль не висит после ухода со вкладки
+  view.tab = tab;
+  [...view.tabs.children].forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  if (!view.ready) return;
+  view.error.textContent = '';
+  view.body.replaceChildren(...DRAW[tab]());
+  view.main.scrollTop = same ? top : 0;
+}
+
+async function loadAdmin(){
+  const mine = session;
+  view.error.textContent = 'Загружаю…'; view.refresh.disabled = true;
+  try {
+    const [data, list] = await Promise.all([api({action:'stats'}), api({action:'list'})]);
+    if (mine !== session) return;
+    admin = data; items = list.items; fields = list.fields;
+    index(); buildFilters(); render();
+    view.ready = true; view.error.textContent = ''; openTab(view.tab);
+  } catch(e) {
+    if (mine !== session) return;
+    if (e.message === 'Неизвестное действие') e = new Error('Скрипт старой версии. Обновите Code.gs до версии 7 и разверните новую версию.');
+    fail(e, view.error);
+  } finally { view.refresh.disabled = false; }
+}
+
+function openAdmin(){
+  view = {tab:'over', ready:false, state:{}, issued:null};
+  view.tabs = el('div', {className:'a-tabs'}, ...TABS.map(([id, title]) => {
+    const b = el('button', {type:'button', textContent:title, onclick(){ openTab(id); }});
+    b.dataset.tab = id; b.setAttribute('role', 'tab'); return b;
+  }));
+  view.tabs.setAttribute('role', 'tablist');
+  view.error = alertBox(); view.body = el('div');
+  view.main = el('div', {className:'a-main'}, el('div', {className:'a-wrap'}, view.error, view.body));
+  view.refresh = el('button', {type:'button', textContent:'Обновить', onclick: loadAdmin});
+  const brand = el('div', {className:'brand', innerHTML:'<svg class="logo" width="26" height="38" viewBox="0 0 200 290" aria-hidden="true"><use href="#logo"/></svg><div><b>НЕФТЕРЕСУРС</b><span>Админ-панель</span></div>'});
+  adm.replaceChildren(el('div', {className:'a-bar'}, brand, view.refresh, el('button', {type:'button', textContent:'Закрыть', onclick(){ adm.close(); }})),
+    view.tabs, view.main);
+  if (!adm.open) adm.showModal();
+  openTab('over');
+  loadAdmin();
+}
+/* После правки или удаления в карточке таблицы админки перерисовываются */
+$('card').addEventListener('close', () => { if (adm.open && view.ready) openTab(view.tab); });
 
 function openPassword(forced){
   const error = alertBox();
@@ -1090,6 +1532,7 @@ function openPassword(forced){
     try {
       const d = await api({action:'changePassword', oldPassword:old.value, newPassword:a.value});
       token = d.token; store.set(token); me = d.user; panel.dataset.forced = ''; panel.close(); toast('Пароль изменён');
+      if (forced && me.help) openHelp();
     } catch(e){ fail(e, error, save); }
   }},
     el('label', {}, forced ? 'Временный пароль, который вам выдали' : 'Текущий пароль', old),
@@ -1101,7 +1544,7 @@ function openPassword(forced){
   old.focus();
 }
 $('journalBtn').onclick = openJournal;
-$('usersBtn').onclick = () => openAdmin('users');
+$('usersBtn').onclick = openAdmin;
 $('passBtn').onclick = () => openPassword(false);
 
 /* Закрытие окон: щелчок мимо окна. Esc закрывает их сам браузер */
@@ -1126,6 +1569,11 @@ function openHelp(){ if (!help.open) help.showModal(); help.scrollTop = 0; }
 $('helpBtn').onclick = openHelp;
 $('helpLogin').onclick = openHelp;
 $('helpClose').onclick = () => help.close();
+help.addEventListener('close', () => {
+  if (!me || me.guest || !me.help) return;
+  me.help = false;
+  api({action:'helpSeen'}).catch(() => {}); // не записалось: инструкция откроется ещё раз в следующий вход
+});
 help.addEventListener('click', ev => {
   const go = ev.target.closest('[data-go]');
   if (go) document.getElementById(go.dataset.go).scrollIntoView({behavior:'smooth', block:'start'});
