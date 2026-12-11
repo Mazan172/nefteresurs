@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1d2229">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Имущество">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Имущество · Нефтересурс</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 290'%3E%3Cpath d='M0 92 L160 0 L160 40 L40 109 L40 263 L0 286 Z' fill='%23FBC300'/%3E%3Cpath d='M60 120 L200 40 L200 210 L60 290 Z M90 141 L150 107 L150 190 L90 224 Z' fill='%231d2229' fill-rule='evenodd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +54,8 @@ header{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:
 .brand b{display:block;font-weight:800;font-size:15px;letter-spacing:.09em;line-height:1.1}
 .brand span{display:block;font-size:12px;color:#aab3bd;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand span span{display:inline;overflow:visible}
+.brand>div{min-width:0;overflow:hidden}
+.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top button{background:transparent;color:#fff;border-color:rgba(255,255,255,.28);padding:6px 11px;font-size:13px}
 .top button:hover{border-color:var(--yellow);color:var(--yellow)}
 .search{display:flex;gap:8px}
@@ -148,11 +154,12 @@ body:has(#login:not([hidden])){background:var(--ink)}
 #login #guest{margin-top:10px;background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
 #login #guest:hover{border-color:var(--yellow);color:var(--yellow)}
 #login .error{color:#ff8f82}
-@media (max-width:480px){.brand b{font-size:14px}main{padding-left:12px;padding-right:12px}header{padding-left:12px;padding-right:12px}}
+@media (max-width:480px){.brand b{font-size:14px;letter-spacing:.05em}.top{gap:6px}.top button{padding-left:8px;padding-right:8px}.paper{padding:12px}.paper th,.paper td{font-size:10px;padding:3px;overflow-wrap:anywhere}main{padding-left:12px;padding-right:12px}header{padding-left:12px;padding-right:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ---------- Админ-панель ---------- */
-#admin{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);overflow:hidden}
-#admin[open]{display:flex;flex-direction:column}
+#admin,#work{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);overflow:hidden}
+#admin[open],#work[open]{display:flex;flex-direction:column}
+#work>.a-bar{border-bottom:3px solid var(--yellow)}
 .a-bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:var(--ink);color:#fff}
 .a-bar .brand{flex:1}
 .a-bar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.28);padding:7px 14px;font-size:13px}
@@ -221,6 +228,47 @@ details.cols>div{position:absolute;z-index:6;top:calc(100% + 4px);right:0;width:
 #admin .roles .urow{margin:0}
 #toast{inset:auto auto 88px 50%;margin:0;border-width:0 0 0 4px;border-style:solid;border-color:var(--yellow)}
 @media (max-width:700px){.a-main{padding:12px 10px 30px}.a-bar{padding:10px 12px}.a-filters label{max-width:none;flex-basis:calc(50% - 8px)}.a-filters label.grow{flex-basis:100%}.tbl{max-height:70dvh}.tile b{font-size:24px}}
+/* ---------- Объекты, выдача, инвентаризация, ремонты, акт ---------- */
+#objSel{margin-top:10px;background:var(--ink2);color:#fff;border-color:rgba(255,255,255,.28);font-weight:600}
+.w-wrap{max-width:900px;margin:0 auto}
+.w-wrap.wide{max-width:1500px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 12px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px;margin-bottom:12px}
+.pick .line{display:flex;gap:8px}
+.pick .line button{flex:none;white-space:nowrap}
+.pick .cam{width:100%;max-width:420px;margin:10px auto 0;background:#000;border-radius:3px;overflow:hidden}
+.pick .msg{margin:8px 0 0;font-size:14px;min-height:1.4em;font-weight:600}
+.pick .msg.bad{color:var(--bad)}
+.rows{display:grid;gap:6px;margin-bottom:12px}
+.rows>div,.rows>button{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 12px;text-align:left;font-size:14px}
+.rows small{display:block;font:400 12px var(--mono);color:var(--muted)}
+.rows button{flex:none;padding:5px 10px;font-size:13px}
+.rows>button{flex:initial;padding:8px 12px}
+.big{font-size:34px;font-weight:800;line-height:1.1}
+.progress{height:12px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 14px}
+.progress i{display:block;height:100%;background:var(--yellow)}
+.hist{margin:0 0 14px}
+.hist summary{cursor:pointer;font-weight:700;padding:8px 0}
+.hist .jrow{padding:7px 10px;margin-bottom:6px;font-size:14px}
+dialog#act{width:min(820px,calc(100% - 16px))}
+.paper{background:#fff;color:#111;padding:24px;font:13px/1.45 var(--sans);overflow-x:auto}
+.paper h3{margin:0 0 4px;font-size:17px;text-align:center}
+.paper .sub{text-align:center;margin:0 0 14px}
+.paper table{width:100%;border-collapse:collapse;margin:12px 0}
+.paper th,.paper td{border:1px solid #444;padding:4px 6px;text-align:left;vertical-align:top;font-size:12px}
+.paper .sign{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.paper .sign div{border-top:1px solid #111;padding-top:4px;font-size:12px}
+#print{display:none}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff!important}
+  body.printing>*{display:none!important}
+  body.printing>#print{display:block!important}
+  #print .paper{padding:0}
+  #print tr{break-inside:avoid}
+}
 /*HELP-CSS-START*//* ---------- Инструкция ---------- */
 :root{--tip:#eceef1}
 @media (prefers-color-scheme:dark){:root{--tip:#232a33}}
@@ -343,8 +391,9 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
       <input id="q" type="search" placeholder="Название, серийник, QR…" aria-label="Поиск">
       <button id="scan" class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Скан QR</button>
     </div>
+    <select id="objSel" aria-label="Объект" hidden></select>
     <div class="tools" id="tools" hidden>
-      <button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Админ-панель</button><button id="passBtn" type="button">Мой пароль</button>
+      <button id="bulkBtn" type="button">Выдача</button><button id="checkBtn" type="button">Инвентаризация</button><button id="repairBtn" type="button">Ремонты</button><button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Админ-панель</button><button id="passBtn" type="button">Мой пароль</button>
     </div>
   </div></header>
   <main class="wrap">
@@ -360,6 +409,9 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
 <dialog id="card"></dialog>
 <dialog id="panel"></dialog>
 <dialog id="admin" aria-label="Админ-панель"></dialog>
+<dialog id="work" aria-label="Рабочий экран"></dialog>
+<dialog id="act" aria-label="Акт"></dialog>
+<div id="print"></div>
 <dialog id="scanner">
   <h2>Наведите камеру на код</h2>
   <div id="reader"></div>
@@ -573,6 +625,20 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
   <div class="h-tip"><span class="h-tipic"><svg><use href="#i-check"/></svg></span><div><b>Журнал и меню «Админ»</b>
     <p>Кнопка «Журнал» под строкой поиска показывает, кто, когда и что менял, с поиском по имени, номеру и значению. Даты выдачи и возврата и «Кто последний брал» заполняются сами, когда меняется «Пользователь»: выдали человеку, и записались дата и его имя, вернули на склад, и записалась дата возврата. «Админ-панель» видят только администраторы: обзор со статистикой, всё имущество таблицей, кто что держит и сколько дней, история изменений, удалённые позиции, аккаунты и роли. Таблицы сортируются нажатием на заголовок и выгружаются в CSV. Эта инструкция сама открывается при первом входе в аккаунт, потом её можно открыть кнопкой «?».</p></div></div>
 
+  <h2 class="h-h2 big" id="h-more"><span class="h-num">5</span>Выдача, инвентаризация, ремонты</h2>
+  <p class="h-intro">Кнопки под строкой поиска. Видны тем, кому разрешено менять позиции.</p>
+  <div class="h-card">
+    <ul class="h-check">
+      <li><b>Выдать или вернуть сразу несколько</b><p>«Выдача» → сканируйте инструменты подряд кнопкой «Камера» или вводите код и название. Выберите «Выдать» и укажите, кому, либо «Вернуть». Нажмите кнопку внизу: даты заполнятся сами.</p></li>
+      <li><b>Акт на печать</b><p>После выдачи или возврата нажмите «Акт на печать», проверьте, кто сдал и кто принял, затем «Печать / сохранить PDF». У выданной позиции кнопка «Акт выдачи» есть и в карточке.</p></li>
+      <li><b>Инвентаризация</b><p>Выберите объект и место, нажмите «Начать» и сканируйте всё подряд. То, что без наклейки, отметьте кнопкой «Есть». «Завершить и сохранить» покажет, чего не нашли. Прогресс хранится на этом телефоне.</p></li>
+      <li><b>Ремонт</b><p>В карточке «Отдать в ремонт»: что сломалось и куда. Когда вернётся, «Вернулся из ремонта»: стоимость и что сделано. Весь список под кнопкой «Ремонты».</p></li>
+      <li><b>История позиции</b><p>В карточке раскройте «История позиции»: кто и когда брал, менял и чинил.</p></li>
+      <li><b>Объекты</b><p>Администратор указывает каждому человеку объект. Тогда человек видит только инструмент своего объекта. У кого доступны все объекты, тот выбирает нужный в списке под строкой поиска.</p></li>
+      <li><b>Значок на телефоне</b><p>Android (Chrome): меню ⋮ → «Добавить на главный экран». iPhone (Safari): «Поделиться» → «На экран „Домой“». После этого сайт открывается как приложение.</p></li>
+    </ul>
+  </div>
+
   <h2 class="h-h2"><span class="h-ic"><svg><use href="#i-state"/></svg></span>Что значат состояния</h2>
   <div class="h-card">
     <ul class="h-states">
@@ -615,6 +681,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
       <li>Выдали или вернули: откройте карточку, нажмите «Состояние и место», выберите значения, «Сохранить».</li>
       <li>Нового инструмента нет в таблице: отсканируйте наклейку, нажмите «Добавить инструмент», укажите вид, «Сохранить».</li>
       <li>Списали или завели по ошибке: корзина в карточке и подтверждение. Копия останется в листе «Удалённые».</li>
+      <li>Несколько инструментов сразу выдаются и возвращаются кнопкой «Выдача».</li>
       <li>Все изменения попадают в «Журнал изменений» на ваше имя. Закончили на чужом телефоне: нажмите «Выйти».</li>
     </ol>
   </section>
@@ -685,7 +752,8 @@ function toast(text){
 function showLogin(message){
   session++; items = []; me = null; token = ''; store.set('');
   $('pass').value = ''; $('panel').close();
-  closeScanner(); $('card').close(); $('admin').close(); $('help').close();
+  closeScanner(); stopPicker(); $('card').close(); $('admin').close(); $('help').close(); $('work').close(); $('act').close();
+  bulk = {kind:'issue', ids:[], to:'', place:'', state:'', object:''}; check = null;
   $('q').value = ''; chip = ''; limit = PAGE;
   $('app').hidden = true; $('login').hidden = false; $('loginError').textContent = message || '';
 }
@@ -700,7 +768,8 @@ async function load(){
     store.set(token);
     $('login').hidden = true; $('app').hidden = false;
     $('tools').hidden = !!me.guest; $('usersBtn').hidden = !can('users'); $('journalBtn').hidden = !can('journal'); $('passBtn').hidden = !!me.guest;
-    $('who').textContent = me.name;
+    ['bulkBtn','checkBtn','repairBtn'].forEach(b => $(b).hidden = !can('update'));
+    setupObjects(data.objects);
     $('logout').textContent = me.guest ? 'Войти' : 'Выйти';
     $('add').hidden = !can('add');
     index(); buildFilters(); render();
@@ -727,7 +796,7 @@ function index(){
 
 const values = field => {
   const set = new Set(field === F.state ? STATES : []);
-  items.forEach(i => { if (i[field]) set.add(i[field]); });
+  here().forEach(i => { if (i[field]) set.add(i[field]); });
   return [...set].sort((a,b) => a.localeCompare(b,'ru'));
 };
 
@@ -739,7 +808,7 @@ function buildFilters(){
     s.dataset.field = field; s.setAttribute('aria-label', title);
     s.append(new Option(title + ': все', ''));
     values(field).forEach(v => s.append(new Option(v, v)));
-    if (items.some(i => !i[field])) s.append(new Option('(не указано)', '\u0000'));
+    if (here().some(i => !i[field])) s.append(new Option('(не указано)', '\u0000'));
     s.value = old[field] || ''; if (s.selectedIndex < 0) s.value = '';
     return s;
   }));
@@ -748,7 +817,7 @@ function buildFilters(){
 function filtered(){
   const words = lower($('q').value).split(/\s+/).filter(Boolean);
   const selected = [...$('filters').querySelectorAll('select')].filter(s => s.value);
-  return items.filter(i => {
+  return here().filter(i => {
     if (selected.some(s => i[s.dataset.field] !== (s.value === '\u0000' ? '' : s.value))) return false;
     if (chip && !CHIPS[chip][1](i)) return false;
     if (!words.length) return true;
@@ -767,17 +836,17 @@ function badge(state){
 
 function render(){
   $('chips').replaceChildren(...Object.entries(CHIPS).map(([key,[title,test]]) => {
-    const b = el('button', {type:'button', textContent: title + ' · ' + items.filter(test).length,
+    const b = el('button', {type:'button', textContent: title + ' · ' + here().filter(test).length,
       onclick(){ chip = chip === key ? '' : key; limit = PAGE; render(); }});
     b.setAttribute('aria-pressed', chip === key);
     return b;
   }));
   const found = filtered();
-  $('count').textContent = 'Найдено ' + found.length + ' / ' + items.length;
+  $('count').textContent = 'Найдено ' + found.length + ' / ' + here().length;
   $('list').replaceChildren(...found.slice(0, limit).map(i => el('button', {type:'button', className:'item', onclick(){ openCard(i); }},
     el('div', {className:'t'}, el('span', {textContent: [i[F.kind] || 'Без названия', i[F.brand], i[F.desc]].filter(Boolean).join(' ')}), badge(i[F.state])),
     el('div', {className:'s', textContent: 'QR ' + (i[F.qr] || '—') + ' · S/N ' + (i[F.serial] || '—')}),
-    el('div', {className:'s', textContent: [i[F.place], i[F.user], i[F.hold]].filter(Boolean).join(' · ') || 'Место не указано'})
+    el('div', {className:'s', textContent: [!curObj && objects.length > 1 ? i[OBJ] : '', i[F.place], i[F.user], i[F.hold]].filter(Boolean).join(' · ') || 'Место не указано'})
   )));
   $('more').hidden = found.length <= limit;
 }
@@ -800,7 +869,7 @@ function openCard(item){
       el('button', {type:'button', textContent:'Все поля', onclick(){ openForm(item, fields); }}),
       el('button', {type:'button', className:'primary', textContent:'Состояние и место', onclick(){ openForm(item, QUICK); }}));
   }
-  d.replaceChildren(head, list, actions);
+  d.replaceChildren(head, list, ...cardExtras(item), actions);
   if (!d.open) d.showModal();
 }
 
@@ -839,10 +908,16 @@ function openDelete(item){
 function openForm(item, names, preset){
   const d = $('card'), isNew = !item;
   const inputs = {};
+  names = names.filter(f => f !== OBJ || (!me.object && objects.length > 1));
   const rows = names.map((f, n) => {
     const input = el('input', {value: item ? item[f] : (preset && preset[f]) || '', maxLength: 500});
     input.name = f; inputs[f] = input;
     const row = el('label', {textContent: f}, input);
+    if (f === OBJ) {
+      const select = el('select', {onchange(){ input.value = select.value; }}, ...objects.map(o => new Option(o, o)));
+      select.value = item ? item[f] : curObj || objects[0]; input.value = select.value; input.hidden = true;
+      row.insertBefore(select, input);
+    }
     if ([F.kind,F.brand,F.state,F.place,F.user,F.hold].includes(f)) {
       // выпадающий список с возможностью ввести новое значение
       const select = el('select', {onchange(){
@@ -892,19 +967,12 @@ function openForm(item, names, preset){
 function onScan(text){
   const raw = String(text).trim();
   // В коде может быть сам номер или ссылка, в которой номер стоит отдельной частью
-  const parts = [raw, ...raw.split(/[\/?&=#;,\s]+/).reverse()].map(norm).filter(Boolean);
-  let found = [];
-  for (const field of [F.qr, F.serial, F.num]) {
-    for (const p of parts) {
-      found = items.filter(i => norm(i[field]) === p);
-      if (found.length) break;
-    }
-    if (found.length) break;
-  }
+  const found = findByCode(raw, items);
   closeScanner();
   resetFilters();
   if (found.length === 1) { $('q').value = ''; render(); openCard(found[0]); return; }
   if (!found.length) { $('q').value = ''; render(); openUnknown(raw); return; }
+  if (curObj && found.some(i => i[OBJ] !== curObj)) { curObj = ''; objStore.set(''); setupObjects(objects); buildFilters(); }
   $('q').value = found[0][F.qr] || raw;
   render();
   toast('Найдено несколько позиций с этим кодом');
@@ -1037,9 +1105,10 @@ async function openJournal(){
 }
 
 /* ---------- Админ-панель ---------- */
-let admin = {users:[], roles:[], perms:[], journal:[], journalTotal:0, deleted:{header:[], rows:[]}};
+let admin = {users:[], roles:[], perms:[], objects:[], journal:[], journalTotal:0, deleted:{header:[], rows:[]}, repairs:[], checks:[]};
+const ADMIN_FILTERS = [[ 'Объект', 'Объект'], ...FILTERS];
 const adm = $('admin');
-const TABS = [['over','Обзор'],['items','Имущество'],['issued','Выдача'],['log','История'],['deleted','Удалённые'],['users','Аккаунты'],['roles','Роли']];
+const TABS = [['over','Обзор'],['items','Имущество'],['issued','Выдача'],['repairs','Ремонты'],['checks','Инвентаризации'],['log','История'],['deleted','Удалённые'],['users','Аккаунты'],['objects','Объекты'],['roles','Роли']];
 const COL = {out:'Дата выдачи', back:'Дата возврата', last:'Кто последний брал'};
 const PER_PAGE = 100;
 const coll = new Intl.Collator('ru', {numeric:true, sensitivity:'base'});
@@ -1094,7 +1163,7 @@ function download(name, cols, rows){
   };
   const text = '﻿' + [cols.map(c => cell(c.title)).join(';'), ...rows.map(r => cols.map(c => cell(c.get(r))).join(';'))].join('\r\n');
   const a = el('a', {href: URL.createObjectURL(new Blob([text], {type:'text/csv;charset=utf-8'})), download: name + ' ' + dayText(today()) + '.csv'});
-  adm.append(a); a.click(); a.remove();
+  document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
@@ -1197,6 +1266,7 @@ function drawOverview(){
     tile('Выдано', issued, share(issued), () => openTab('issued')),
     ...['Ремонт','Сломан'].map(s => tile(s, count(i => i[F.state] === s), share(count(i => i[F.state] === s)), () => goItems({[F.state]:s}))),
     ...Object.entries(CHIPS).map(([key,[title,test]]) => tile(title, count(test), share(count(test)), () => goItems({chip:key}))),
+    tile('Расходы на ремонт', admin.repairs.reduce((s, r) => s + (Number(r.cost) || 0), 0).toLocaleString('ru'), 'рублей за всё время', () => openTab('repairs')),
     tile('Удалено', admin.deleted.rows.length, 'за всё время', () => openTab('deleted')),
     tile('Аккаунтов', admin.users.length, 'в системе', () => openTab('users')));
 
@@ -1246,7 +1316,7 @@ function drawOverview(){
 
   const since = today() - 29 * DAY;
   return [tiles, el('div', {className:'panels'}, chart,
-    by('По состоянию', F.state), by('По виду имущества', F.kind), by('По месту', F.place),
+    by('По объектам', 'Объект'), by('По состоянию', F.state), by('По виду имущества', F.kind), by('По месту', F.place),
     by('У кого сейчас', F.user), by('По бренду', F.brand),
     bars('Кто больше менял за 30 дней', group(admin.journal.filter(r => parseDate(r.t) >= since), r => r.who),
       who => { view.state.log = {q:'', page:0, sort:'Дата', dir:-1, who, from:new Date(since).toISOString().slice(0,10)}; openTab('log'); }))];
@@ -1262,7 +1332,7 @@ function drawItems(){
   const rows = () => {
     const byDate = dates.find(c => c.title === st.dateCol) || dates[0];
     return items.filter(i =>
-      FILTERS.every(([f]) => !st[f] || i[f] === (st[f] === '\u0000' ? '' : st[f])) &&
+      ADMIN_FILTERS.every(([f]) => !st[f] || i[f] === (st[f] === '\u0000' ? '' : st[f])) &&
       (!st.chip || CHIPS[st.chip][1](i)) &&
       (!byDate || inPeriod(byDate.get(i), st.from, st.to)) &&
       matches(st.q, all.map(c => c.get(i))));
@@ -1271,7 +1341,7 @@ function drawItems(){
   const build = () => makeTable({cols: all.filter(c => !off.includes(c.title)), rows, st, name:'Имущество', onRow: openCard});
   const filters = el('div', {className:'a-filters'},
     field('Поиск по всем полям', st, 'q', el('input', {type:'search', placeholder:'Название, серийник, QR, кто…'}), change),
-    ...FILTERS.map(([f, title]) => {
+    ...ADMIN_FILTERS.map(([f, title]) => {
       const s = select('все', uniq(items.map(i => i[f])));
       if (items.some(i => !i[f])) s.append(new Option('(не указано)', '\u0000'));
       return field(title, st, f, s, change);
@@ -1303,7 +1373,7 @@ function drawIssued(){
   const st = state('issued', {sort:'Дней на руках', dir:-1});
   const out = items.filter(i => !onStore(i[F.user]));
   const days = i => { const t = parseDate(i[COL.out]); return t === null ? '' : Math.max(0, Math.round((today() - Math.floor(t / DAY) * DAY) / DAY)); };
-  const cols = [col('Кто', i => i[F.user]), numCol('№', i => i.id),
+  const cols = [col('Кто', i => i[F.user]), numCol('№', i => i.id), col('Объект', i => i['Объект']),
     col('Позиция', i => [i[F.kind], i[F.brand], i[F.desc]].filter(Boolean).join(' ')),
     col('QR', i => i[F.qr], {cls:'nw'}), col('Серийный номер', i => i[F.serial], {cls:'nw'}),
     dateCol('Дата выдачи', i => i[COL.out] || ''), numCol('Дней на руках', days),
@@ -1313,9 +1383,14 @@ function drawIssued(){
   const filters = el('div', {className:'a-filters'},
     field('Поиск', st, 'q', el('input', {type:'search', placeholder:'Фамилия, инструмент, номер…'}), change),
     field('Кто', st, 'who', select('все (' + uniq(out.map(i => i[F.user])).length + ')', uniq(out.map(i => i[F.user]))), change),
-    field('Держат не меньше, дней', st, 'min', el('input', {type:'number', min:0, inputMode:'numeric'}), change));
+    field('Объект', st, 'obj', select('все', uniq(out.map(i => i['Объект']))), change),
+    field('Держат не меньше, дней', st, 'min', el('input', {type:'number', min:0, inputMode:'numeric'}), change),
+    el('button', {type:'button', textContent:'Акт на печать', onclick(){
+      if (!st.who) return toast('Сначала выберите человека в поле «Кто»');
+      openAct('issue', out.filter(i => i[F.user] === st.who && (!st.obj || i['Объект'] === st.obj)), st.who);
+    }}));
   table = makeTable({cols, st, name:'Выдача', onRow: openCard, rows: () => out.filter(i =>
-    (!st.who || i[F.user] === st.who) && (!st.min || (days(i) !== '' && days(i) >= +st.min)) && matches(st.q, cols.map(c => c.get(i))))});
+    (!st.who || i[F.user] === st.who) && (!st.obj || i['Объект'] === st.obj) && (!st.min || (days(i) !== '' && days(i) >= +st.min)) && matches(st.q, cols.map(c => c.get(i))))});
   return [el('p', {className:'note', textContent:'Всё, что сейчас не на складе: в колонке «Пользователь» стоит человек. Если даты выдачи нет, число дней неизвестно.'}), filters, table];
 }
 
@@ -1365,7 +1440,8 @@ const roleName = id => (admin.roles.find(r => r.id === id) || {name:id}).name;
 async function act(body, done){
   try {
     const d = await api(body);
-    Object.assign(admin, {users:d.users, roles:d.roles, perms:d.perms});
+    Object.assign(admin, {users:d.users, roles:d.roles, perms:d.perms, objects:d.objects});
+    setupObjects(d.objects.map(o => o.name));
     openTab(view.tab);
     if (done) done();
   } catch(e) { fail(e, view.error); }
@@ -1398,6 +1474,12 @@ function drawUsers(){
     s.onchange = () => act({action:'updateUser', login:u.login, role:s.value}, () => toast('Роль изменена'));
     return s;
   };
+  const object = u => {
+    const s = el('select', {disabled: u.role === 'admin'}, new Option('Все объекты', ''), ...admin.objects.map(o => new Option(o.name, o.name)));
+    s.setAttribute('aria-label', 'Объект ' + u.login); s.value = u.object || '';
+    s.onchange = () => act({action:'updateUser', login:u.login, object:s.value}, () => toast('Объект изменён'));
+    return s;
+  };
   const actions = u => {
     const reset = el('button', {type:'button', textContent:'Новый пароль'});
     twice(reset, 'Новый пароль', () => {
@@ -1409,7 +1491,7 @@ function drawUsers(){
     return el('div', {className:'row-a'}, reset, del);
   };
   const cols = [col('Имя', u => u.name, {render:name}), col('Логин', u => u.login, {cls:'nw'}),
-    col('Роль', u => roleName(u.role), {render:role}),
+    col('Роль', u => roleName(u.role), {render:role}), col('Объект', u => u.object || 'Все объекты', {render:object}),
     dateCol('Последний вход', u => u.lastLogin || ''), dateCol('Был на сайте', u => u.lastSeen || ''),
     numCol('Входов', u => u.logins || 0), numCol('Изменений', u => changes[u.name] || 0), dateCol('Последнее изменение', u => lastChange[u.name] || ''),
     col('Пароль', u => u.temp ? 'временный' : 'свой', {render: u => u.temp ? el('span', {className:'tag', textContent:'временный'}) : 'свой'}),
@@ -1422,20 +1504,21 @@ function drawUsers(){
   const pw = el('input', {autocomplete:'off', spellcheck:false}); pw.value = genPassword();
   const newRole = el('select', {}, ...admin.roles.map(r => new Option(r.name, r.id)));
   newRole.value = (admin.roles.find(r => r.id === 'view') || admin.roles[0] || {}).id;
+  const newObject = el('select', {}, ...admin.objects.map(o => new Option(o.name, o.name)), new Option('Все объекты', ''));
   const create = el('button', {type:'button', className:'primary', textContent:'Создать аккаунт', onclick(){
     const l = login.value.trim().toLowerCase(), p = pw.value;
     view.error.textContent = '';
-    act({action:'createUser', name:fullName.value, login:l, password:p, role:newRole.value}, () => issue('Аккаунт «' + l + '» создан.', l, p));
+    act({action:'createUser', name:fullName.value, login:l, password:p, role:newRole.value, object:newObject.value}, () => issue('Аккаунт «' + l + '» создан.', l, p));
   }});
   const issued = el('div', {className:'issued', hidden: !view.issued});
   if (view.issued) issued.replaceChildren(el('p', {textContent:view.issued[0] + ' Передайте сотруднику, пароль больше нигде не показывается:'}),
     el('code', {textContent:'логин: ' + view.issued[1] + '   пароль: ' + view.issued[2]}));
   return [issued, makeTable({cols, st, rows: () => admin.users}),
-    el('p', {className:'note', textContent:'Даты входов считаются с момента обновления скрипта до версии 7. «Изменений» считается по имени в журнале.'}),
+    el('p', {className:'note', textContent:'Человек с объектом видит и меняет только инструмент этого объекта. Даты входов считаются с версии 7. «Изменений» считается по имени в журнале.'}),
     el('fieldset', {}, el('legend', {textContent:'Новый аккаунт'}),
       el('label', {}, 'Имя и фамилия', fullName), el('label', {}, 'Логин (от 3 символов)', login),
       el('div', {className:'pwrow'}, el('label', {}, 'Временный пароль', pw), el('button', {type:'button', textContent:'Придумать', onclick(){ pw.value = genPassword(); }})),
-      el('label', {}, 'Роль', newRole), create)];
+      el('label', {}, 'Роль', newRole), el('label', {}, 'Объект (администратору всегда доступны все)', newObject), create)];
 }
 function issue(title, login, password){
   view.issued = [title, login, password]; openTab('users'); view.main.scrollTop = 0;
@@ -1469,8 +1552,68 @@ function drawRoles(){
         onclick(){ view.error.textContent = ''; act({action:'saveRole', name:name.value, perms:picked(boxes)}, () => toast('Роль создана')); }}))];
 }
 
+/* ----- Ремонты, инвентаризации, объекты ----- */
+function drawAdminRepairs(){
+  const st = state('repairs', {sort:'Отдан', dir:-1});
+  const cols = repairCols();
+  let table;
+  const sum = el('p', {className:'note'});
+  const rows = () => {
+    const list = admin.repairs.filter(r => (!st.obj || r.object === st.obj) && (!st.status || (st.status === 'open') === !r.back) &&
+      inPeriod(r.sent, st.from, st.to) && matches(st.q, cols.map(c => c.get(r))));
+    sum.textContent = 'По выбранным: ' + list.length + ' ремонтов, потрачено ' + list.reduce((s, r) => s + (Number(r.cost) || 0), 0).toLocaleString('ru') + ' руб.';
+    return list;
+  };
+  const change = () => table.redraw();
+  const status = el('select', {}, new Option('все', ''), new Option('сейчас в ремонте', 'open'), new Option('вернулись', 'closed'));
+  const filters = el('div', {className:'a-filters'},
+    field('Поиск', st, 'q', el('input', {type:'search', placeholder:'Позиция, мастерская…'}), change),
+    field('Объект', st, 'obj', select('все', uniq(admin.repairs.map(r => r.object))), change),
+    field('Статус', st, 'status', status, change),
+    field('Отдан с', st, 'from', el('input', {type:'date'}), change), field('По', st, 'to', el('input', {type:'date'}), change));
+  table = makeTable({cols, st, rows, name:'Ремонты'});
+  return [filters, sum, table];
+}
+
+function drawChecks(){
+  const st = state('checks', {sort:'Дата', dir:-1});
+  if (!admin.checks.length) return [el('p', {className:'note', textContent:'Инвентаризаций ещё не проводили. Кнопка «Инвентаризация» находится под строкой поиска.'})];
+  const cols = [dateCol('Дата', r => r.t), col('Кто', r => r.who), col('Объект', r => r.object), col('Место', r => r.place),
+    numCol('Ожидалось', r => r.expected), numCol('Найдено', r => r.found), numCol('Не найдено', r => r.missingCount), numCol('Лишние', r => r.extraCount), col('Комментарий', r => r.note)];
+  const detail = el('div');
+  const open = r => {
+    const byId = new Map(items.map(i => [i.id, i]));
+    const rows = [...r.missing.map(id => ['Не найдено', id]), ...r.extra.map(id => ['Лишнее', id])];
+    const c = [col('Результат', x => x[0]), numCol('№', x => x[1]), col('Позиция', x => byId.has(x[1]) ? title(byId.get(x[1])) : 'удалена из таблицы'),
+      col('QR', x => (byId.get(x[1]) || {})[F.qr] || ''), col('Серийный номер', x => (byId.get(x[1]) || {})[F.serial] || '')];
+    detail.replaceChildren(el('h3', {textContent:'Проверка ' + r.t + ' · ' + r.object + ' · ' + r.place}),
+      r.unknown ? el('p', {className:'note', textContent:'Неизвестные коды: ' + r.unknown}) : '',
+      rows.length ? makeTable({cols:c, rows:() => rows, st:{page:0}, name:'Расхождения'}) : el('p', {textContent:'Расхождений нет.'}));
+    detail.scrollIntoView({block:'start'});
+  };
+  return [el('p', {className:'note', textContent:'Нажмите на строку, чтобы увидеть, чего не нашли.'}), makeTable({cols, st, rows:() => admin.checks, name:'Инвентаризации', onRow:open}), detail];
+}
+
+function drawObjects(){
+  const rows = admin.objects.map(o => {
+    const name = el('input', {value:o.name}); name.setAttribute('aria-label', 'Название объекта');
+    const del = el('button', {type:'button', className:'danger', textContent:'Удалить', disabled: o.main || o.items > 0 || o.users > 0,
+      title: o.main ? 'Основной объект удалить нельзя' : (o.items || o.users ? 'Сначала переведите инструмент и людей' : '')});
+    twice(del, 'Удалить', () => act({action:'deleteObject', name:o.name}, () => toast('Объект удалён')));
+    return el('div', {className:'urow'},
+      el('div', {className:'n'}, name, el('small', {textContent:'Инструмента: ' + o.items + ' · людей: ' + o.users + (o.main ? ' · основной' : '')})),
+      el('div', {className:'a'}, el('button', {type:'button', className:'primary', textContent:'Переименовать',
+        onclick: async () => { await act({action:'saveObject', old:o.name, name:name.value}, () => { toast('Сохранено'); loadAdmin(); }); }}), del));
+  });
+  const name = el('input', {autocomplete:'off', placeholder:'Например, ИЦВА-6'});
+  return [el('p', {className:'note', textContent:'У каждого объекта свой инструмент и свои люди. Всё, у чего объект не указан, относится к основному. Чтобы перевести инструмент на новый объект, откройте «Выдача» → «Переместить».'}),
+    el('div', {className:'roles'}, ...rows),
+    el('fieldset', {}, el('legend', {textContent:'Новый объект'}), el('label', {}, 'Название', name),
+      el('button', {type:'button', className:'primary', textContent:'Добавить объект', onclick(){ view.error.textContent = ''; act({action:'saveObject', name:name.value}, () => toast('Объект добавлен')); }}))];
+}
+
 /* ----- Каркас ----- */
-const DRAW = {over:drawOverview, items:drawItems, issued:drawIssued, log:drawLog, deleted:drawDeleted, users:drawUsers, roles:drawRoles};
+const DRAW = {over:drawOverview, items:drawItems, issued:drawIssued, repairs:drawAdminRepairs, checks:drawChecks, log:drawLog, deleted:drawDeleted, users:drawUsers, objects:drawObjects, roles:drawRoles};
 function openTab(tab){
   const same = view.tab === tab, top = view.main.scrollTop;
   if (!same) view.issued = null; // выданный пароль не висит после ухода со вкладки
@@ -1488,12 +1631,12 @@ async function loadAdmin(){
   try {
     const [data, list] = await Promise.all([api({action:'stats'}), api({action:'list'})]);
     if (mine !== session) return;
-    admin = data; items = list.items; fields = list.fields;
+    admin = data; items = list.items; fields = list.fields; setupObjects(list.objects);
     index(); buildFilters(); render();
     view.ready = true; view.error.textContent = ''; openTab(view.tab);
   } catch(e) {
     if (mine !== session) return;
-    if (e.message === 'Неизвестное действие') e = new Error('Скрипт старой версии. Обновите Code.gs до версии 7 и разверните новую версию.');
+    if (e.message === 'Неизвестное действие' || !e.message) e = new Error('Скрипт старой версии. Обновите Code.gs до версии 8 и разверните новую версию.');
     fail(e, view.error);
   } finally { view.refresh.disabled = false; }
 }
@@ -1546,6 +1689,445 @@ function openPassword(forced){
 $('journalBtn').onclick = openJournal;
 $('usersBtn').onclick = openAdmin;
 $('passBtn').onclick = () => openPassword(false);
+
+/* ---------- Объекты ---------- */
+const OBJ = 'Объект';
+let objects = [], curObj = '';
+const here = () => curObj ? items.filter(i => i[OBJ] === curObj) : items;
+const objStore = {
+  get(){ try { return localStorage.getItem('inv-object') || ''; } catch(e) { return ''; } },
+  set(v){ try { localStorage.setItem('inv-object', v); } catch(e) {} }
+};
+function setupObjects(list){
+  objects = list || [];
+  const sel = $('objSel');
+  const saved = objStore.get();
+  curObj = objects.length > 1 && objects.includes(saved) ? saved : '';
+  // человек с объектом видит его название в том же месте, но переключить не может
+  const bound = !!(me && me.object);
+  sel.replaceChildren(...(bound ? [] : [new Option('Все объекты', '')]), ...objects.map(o => new Option('Объект: ' + o, o)));
+  sel.value = bound ? me.object : curObj;
+  sel.disabled = bound;
+  sel.hidden = !bound && objects.length < 2;
+  const label = me && me.object ? me.object : curObj;
+  $('who').textContent = me.name + (label ? ' · ' + label : '');
+}
+$('objSel').onchange = () => {
+  curObj = $('objSel').value; objStore.set(curObj); limit = PAGE;
+  $('who').textContent = me.name + (curObj ? ' · ' + curObj : '');
+  resetFilters(); buildFilters(); render();
+};
+
+/* ---------- Общее ---------- */
+const title = i => [i[F.kind] || 'Без названия', i[F.brand], i[F.desc]].filter(Boolean).join(' ');
+const codes = i => 'QR ' + (i[F.qr] || '—') + ' · S/N ' + (i[F.serial] || '—');
+
+function findByCode(text, list){
+  const raw = String(text).trim();
+  const parts = [raw, ...raw.split(/[\/?&=#;,\s]+/).reverse()].map(norm).filter(Boolean);
+  for (const f of [F.qr, F.serial, F.num]) for (const p of parts) {
+    const found = list.filter(i => norm(i[f]) === p);
+    if (found.length) return found;
+  }
+  return [];
+}
+function replaceItems(changed){
+  changed.forEach(c => { const i = items.find(x => x.id === c.id); if (i) Object.assign(i, c); });
+  index(); buildFilters(); render();
+}
+
+const work = $('work');
+let camera = null, camNo = 0;
+function stopPicker(){ const c = camera; camera = null; if (c) { stopCamera(c.scanner); c.box.hidden = true; c.button.textContent = 'Камера'; } }
+work.addEventListener('close', stopPicker);
+
+/* Поле «добавить позицию»: камера подряд, ввод кода или названия. onItem возвращает текст-ответ */
+function picker(pool, onItem, onUnknown){
+  const input = el('input', {type:'search', placeholder:'Код, серийник или название', autocomplete:'off'});
+  input.setAttribute('aria-label', 'Добавить по коду или названию');
+  const msg = el('div', {className:'msg'}); msg.setAttribute('role', 'status');
+  const hints = el('div', {className:'rows'});
+  const cam = el('div', {className:'cam', hidden:true, id:'cam' + (++camNo)});
+  const say = (text, bad) => { msg.textContent = text; msg.className = 'msg' + (bad ? ' bad' : ''); };
+  const take = item => { say(onItem(item) || ''); input.value = ''; hints.replaceChildren(); };
+  const code = text => {
+    const found = findByCode(text, pool());
+    if (found.length === 1) { take(found[0]); return true; }
+    if (found.length > 1) { say('С этим кодом несколько позиций, выберите вручную', true); show(found); return true; }
+    return false;
+  };
+  const show = list => hints.replaceChildren(...list.slice(0, 8).map(i => el('button', {type:'button', onclick(){ take(i); }},
+    el('span', {}, title(i), el('small', {textContent:'№ ' + i.id + ' · ' + codes(i)})), el('b', {textContent:'+'}))));
+  input.oninput = () => {
+    say('');
+    const words = lower(input.value).split(/\s+/).filter(Boolean);
+    show(words.length ? pool().filter(i => { const t = lower([i.id, title(i), i[F.qr], i[F.serial], i[F.num], i[F.user]].join(' ')); return words.every(w => t.includes(w)); }) : []);
+  };
+  input.onkeydown = ev => {
+    if (ev.key !== 'Enter') return;
+    ev.preventDefault();
+    const text = input.value.trim();
+    if (!text || code(text)) return;
+    if (hints.children.length === 1) return hints.firstChild.click();
+    if (hints.children.length) return say('Выберите позицию из списка', true);
+    if (onUnknown) { onUnknown(text); say('Нет такого кода: ' + text, true); input.value = ''; } else say('Ничего не найдено', true);
+  };
+  const button = el('button', {type:'button', className:'primary', textContent:'Камера'});
+  button.onclick = async () => {
+    if (camera) return stopPicker();
+    if (!window.Html5Qrcode) return say('Сканер не загрузился. Проверьте интернет.', true);
+    cam.hidden = false; button.textContent = 'Стоп';
+    const scanner = new Html5Qrcode(cam.id); camera = {scanner, box:cam, button};
+    let last = '', when = 0;
+    scanner.startPromise = scanner.start({facingMode:'environment'}, {fps:10}, text => {
+      if (!camera || camera.scanner !== scanner || (text === last && Date.now() - when < 3000)) return;
+      last = text; when = Date.now();
+      if (navigator.vibrate) navigator.vibrate(80);
+      if (!code(text)) { if (onUnknown) onUnknown(text); say('Нет такого кода: ' + text, true); }
+    }, () => {});
+    try { await scanner.startPromise; }
+    catch(e) { stopPicker(); say('Камера недоступна. Разрешите доступ или введите код вручную.', true); }
+  };
+  return el('div', {className:'pick'}, el('div', {className:'line'}, input, button), cam, msg, hints);
+}
+
+function openWork(name, wide, ...nodes){
+  stopPicker();
+  const brand = el('div', {className:'brand', innerHTML:'<svg class="logo" width="26" height="38" viewBox="0 0 200 290" aria-hidden="true"><use href="#logo"/></svg>'});
+  brand.append(el('div', {}, el('b', {textContent:'НЕФТЕРЕСУРС'}), el('span', {textContent:name})));
+  work.replaceChildren(el('div', {className:'a-bar'}, brand, el('button', {type:'button', textContent:'Закрыть', onclick(){ work.close(); }})),
+    el('div', {className:'a-main'}, el('div', {className:'w-wrap' + (wide ? ' wide' : '')}, ...nodes)));
+  if (!work.open) work.showModal();
+}
+const segments = (list, current, pick) => el('div', {className:'seg'}, ...list.map(([id, text]) => {
+  const b = el('button', {type:'button', textContent:text, onclick(){ pick(id); }});
+  b.setAttribute('aria-pressed', String(id === current)); return b;
+}));
+const options = (first, list) => el('select', {}, new Option(first, ''), ...list.map(v => new Option(v, v)));
+function datalist(id, list){ return el('datalist', {id}, ...list.map(v => new Option(v, v))); }
+
+/* ---------- Выдача пачкой ---------- */
+let bulk = {kind:'issue', ids:[], to:'', place:'', state:'', object:''};
+
+function openBulk(){
+  const error = alertBox();
+  const list = el('div', {className:'rows'});
+  const go = el('button', {type:'button', className:'primary'});
+  const verb = {issue:'Выдать', return:'Вернуть на склад', move:'Переместить'}[bulk.kind];
+  const chosen = () => bulk.ids.map(id => items.find(i => i.id === id)).filter(Boolean);
+  function draw(){
+    const sel = chosen();
+    list.replaceChildren(...sel.map(i => el('div', {},
+      el('span', {}, title(i), el('small', {textContent:'№ ' + i.id + ' · ' + codes(i) + ' · сейчас: ' + (i[F.user] || 'не указано')})),
+      el('button', {type:'button', textContent:'Убрать', onclick(){ bulk.ids = bulk.ids.filter(x => x !== i.id); draw(); }}))));
+    go.textContent = verb + ' (' + sel.length + ')';
+    go.disabled = !sel.length;
+  }
+  const bind = (key, node) => { node.value = bulk[key]; node.oninput = node.onchange = () => bulk[key] = node.value; return node; };
+  const fieldsBox = el('div', {className:'two'});
+  if (bulk.kind === 'issue') {
+    const to = bind('to', el('input', {autocomplete:'off', placeholder:'Фамилия или бригада'}));
+    to.setAttribute('list', 'people');
+    fieldsBox.append(el('label', {}, 'Кому выдаём', to, datalist('people', values(F.user).filter(v => !onStore(v)))));
+  }
+  const place = bind('place', el('input', {autocomplete:'off', placeholder:'не менять'}));
+  place.setAttribute('list', 'places');
+  fieldsBox.append(el('label', {}, 'Место', place, datalist('places', values(F.place))),
+    el('label', {}, 'Состояние', bind('state', options('не менять', values(F.state)))));
+  if (bulk.kind === 'move' && !me.object && objects.length > 1) fieldsBox.append(el('label', {}, 'Перенести на объект', bind('object', options('не менять', objects))));
+  go.onclick = async () => {
+    const sel = chosen(), mine = session;
+    if (bulk.kind === 'issue' && !bulk.to.trim()) { error.textContent = 'Укажите, кому выдаёте'; return; }
+    go.disabled = true; error.textContent = 'Записываю…';
+    const before = {}; sel.forEach(i => before[i.id] = i[F.user]);
+    const snapshot = sel.map(i => Object.assign({}, i)); // для акта возврата нужно, кто держал
+    try {
+      const d = await api({action:'bulk', kind:bulk.kind, ids:sel.map(i => i.id), before,
+        to:bulk.kind === 'issue' ? bulk.to.trim() : '', place:bulk.place.trim(), state:bulk.state, object:bulk.kind === 'move' ? bulk.object : ''});
+      if (mine !== session) return;
+      replaceItems(d.items);
+      const kind = bulk.kind, to = bulk.to.trim();
+      bulk = {kind, ids:d.skipped.map(s => s.id), to:'', place:'', state:'', object:''};
+      bulkDone(kind, to, d, snapshot);
+    } catch(e) { fail(e, error, go); }
+  };
+  openWork('Выдача и возврат', false,
+    segments([['issue','Выдать'],['return','Вернуть'],['move','Переместить']], bulk.kind, k => { bulk.kind = k; openBulk(); }),
+    picker(() => items, i => {
+      if (bulk.ids.includes(i.id)) return 'Уже в списке: № ' + i.id;
+      bulk.ids.unshift(i.id); draw(); return 'Добавлено: ' + title(i) + ' (№ ' + i.id + ')';
+    }),
+    fieldsBox, list, error,
+    el('div', {className:'actions'}, el('button', {type:'button', textContent:'Очистить список', onclick(){ bulk.ids = []; draw(); }}), go));
+  draw();
+}
+
+function bulkDone(kind, to, d, snapshot){
+  const done = d.items;
+  const word = {issue:'Выдано', return:'Возвращено', move:'Изменено'}[kind];
+  const nodes = [el('div', {className:'big', textContent: word + ': ' + done.length})];
+  if (d.skipped.length) nodes.push(el('p', {className:'error', textContent:'Не записано: ' + d.skipped.map(s => '№ ' + s.id + ' (' + s.error + ')').join('; ')}));
+  const actions = el('div', {className:'actions'}, el('button', {type:'button', textContent:'Ещё', onclick: openBulk}));
+  if (done.length && kind !== 'move') {
+    const holders = kind === 'return' ? uniq(snapshot.filter(i => done.some(x => x.id === i.id)).map(i => i[F.user]).filter(v => !onStore(v))) : [];
+    actions.append(el('button', {type:'button', className:'primary', textContent:'Акт на печать', onclick(){
+      openAct(kind, done, kind === 'issue' ? to : holders.join(', '));
+    }}));
+  }
+  openWork('Выдача и возврат', false, ...nodes,
+    el('div', {className:'rows'}, ...done.map(i => el('div', {}, el('span', {}, title(i), el('small', {textContent:'№ ' + i.id + ' · ' + codes(i)}))))), actions);
+}
+
+/* ---------- Акт на печать ---------- */
+const actBox = $('act');
+function openAct(kind, list, person){
+  const out = kind === 'issue';
+  const giver = el('input', {value: out ? me.name : person});
+  const taker = el('input', {value: out ? person : me.name});
+  const paper = el('div', {className:'paper'});
+  const objs = uniq(list.map(i => i[OBJ]));
+  function draw(){
+    const date = dayText(today());
+    const row = cells => el('tr', {}, ...cells.map(c => el('td', {textContent:c})));
+    paper.replaceChildren(
+      el('h3', {textContent: out ? 'АКТ выдачи инструмента и оборудования' : 'АКТ возврата инструмента и оборудования'}),
+      el('p', {className:'sub', textContent:'Нефтересурс · от ' + date + (objs.length ? ' · объект: ' + objs.join(', ') : '')}),
+      el('p', {textContent:'Сдал: ' + (giver.value || '____________________') + '. Принял: ' + (taker.value || '____________________') + '.'}),
+      el('table', {}, el('thead', {}, el('tr', {}, ...['№ п/п','Инв. №','Наименование','Номер QR','Серийный номер','Состояние'].map(h => el('th', {textContent:h})))),
+        el('tbody', {}, ...list.map((i, n) => row([String(n + 1), i.id, title(i), i[F.qr] || '—', i[F.serial] || '—', i[F.state] || '—'])))),
+      el('p', {textContent:'Всего позиций: ' + list.length + '. Комплектность и состояние проверены обеими сторонами.'}),
+      el('div', {className:'sign'}, el('div', {textContent:'Сдал: подпись / ' + (giver.value || 'расшифровка')}), el('div', {textContent:'Принял: подпись / ' + (taker.value || 'расшифровка')})));
+  }
+  giver.oninput = taker.oninput = draw;
+  draw();
+  actBox.replaceChildren(el('div', {className:'two'}, el('label', {}, 'Сдал', giver), el('label', {}, 'Принял', taker)), paper,
+    el('div', {className:'actions'}, el('button', {type:'button', textContent:'Закрыть', onclick(){ actBox.close(); }}),
+      el('button', {type:'button', className:'primary', textContent:'Печать / сохранить PDF', onclick(){
+        $('print').replaceChildren(paper.cloneNode(true));
+        document.body.classList.add('printing');
+        window.print();
+      }})));
+  if (!actBox.open) actBox.showModal();
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
+
+/* ---------- Инвентаризация ---------- */
+const checkStore = {
+  get(){ try { const c = JSON.parse(localStorage.getItem('inv-check')); return c && c.login === me.login ? c : null; } catch(e) { return null; } },
+  set(v){ try { v ? localStorage.setItem('inv-check', JSON.stringify(v)) : localStorage.removeItem('inv-check'); } catch(e) {} }
+};
+let check = null;
+
+function openCheck(){
+  check = (check && check.login === me.login ? check : null) || checkStore.get();
+  if (check) return runCheck('missing');
+  const obj = el('select', {}, ...objects.map(o => new Option(o, o)));
+  obj.value = me.object || curObj || objects[0] || '';
+  const place = el('select');
+  const info = el('p', {className:'note'});
+  const scope = () => items.filter(i => i[OBJ] === obj.value && (!place.value || i[F.place] === place.value));
+  const count = () => info.textContent = 'Нужно найти позиций: ' + scope().length;
+  const places = () => { place.replaceChildren(new Option('все места', ''), ...uniq(items.filter(i => i[OBJ] === obj.value).map(i => i[F.place])).map(v => new Option(v, v))); count(); };
+  obj.onchange = places; place.onchange = count;
+  places();
+  openWork('Инвентаризация', false,
+    el('p', {className:'note', textContent:'Выберите, что проверяете, и сканируйте всё, что видите. Прогресс сохраняется на этом телефоне: можно закрыть и продолжить.'}),
+    el('div', {className:'two'}, el('label', {}, 'Объект', obj), el('label', {}, 'Место', place)), info,
+    el('div', {className:'actions'}, el('button', {type:'button', className:'primary', textContent:'Начать', onclick(){
+      check = {login:me.login, object:obj.value, place:place.value, found:[], unknown:[]};
+      checkStore.set(check); runCheck('missing');
+    }})));
+}
+
+function runCheck(tab){
+  const expected = () => items.filter(i => i[OBJ] === check.object && (!check.place || i[F.place] === check.place));
+  const head = el('div'), tabs = el('div'), list = el('div', {className:'rows'});
+  const error = alertBox();
+  let shown = 50;
+  const mark = i => {
+    if (check.found.includes(i.id)) return 'Уже отмечено: № ' + i.id;
+    check.found.unshift(i.id); checkStore.set(check); draw();
+    return (expected().includes(i) ? 'Найдено: ' : 'Лишнее для этой проверки: ') + title(i) + ' (№ ' + i.id + ')';
+  };
+  function draw(){
+    const exp = expected(), got = new Set(check.found);
+    const sets = {
+      missing: exp.filter(i => !got.has(i.id)),
+      found: exp.filter(i => got.has(i.id)),
+      extra: check.found.map(id => items.find(i => i.id === id)).filter(i => i && !exp.includes(i))
+    };
+    head.replaceChildren(el('div', {className:'big', textContent: sets.found.length + ' из ' + exp.length}),
+      el('div', {className:'note', textContent: check.object + ' · ' + (check.place || 'все места')}),
+      el('div', {className:'progress'}, Object.assign(el('i'), {style:'width:' + (exp.length ? sets.found.length / exp.length * 100 : 0) + '%'})));
+    tabs.replaceChildren(segments([['missing','Не найдено · ' + sets.missing.length], ['found','Найдено · ' + sets.found.length],
+      ['extra','Лишние · ' + sets.extra.length], ['unknown','Неизвестные коды · ' + check.unknown.length]], tab, t => { tab = t; shown = 50; draw(); }));
+    if (tab === 'unknown') {
+      list.replaceChildren(...check.unknown.map(c => el('div', {}, el('span', {textContent:c}),
+        el('button', {type:'button', textContent:'Убрать', onclick(){ check.unknown = check.unknown.filter(x => x !== c); checkStore.set(check); draw(); }}))));
+      return;
+    }
+    list.replaceChildren(...sets[tab].slice(0, shown).map(i => el('div', {},
+      el('span', {}, title(i), el('small', {textContent:'№ ' + i.id + ' · ' + codes(i) + ' · ' + (i[F.place] || 'место не указано') + (i[F.user] ? ' · ' + i[F.user] : '')})),
+      el('button', {type:'button', textContent: tab === 'missing' ? 'Есть' : 'Убрать', onclick(){
+        if (tab === 'missing') mark(i); else { check.found = check.found.filter(x => x !== i.id); checkStore.set(check); draw(); }
+      }}))));
+    if (sets[tab].length > shown) list.append(el('button', {type:'button', textContent:'Показать ещё (' + (sets[tab].length - shown) + ')', onclick(){ shown += 100; draw(); }}));
+  }
+  const note = el('input', {autocomplete:'off', placeholder:'необязательно'});
+  const finish = el('button', {type:'button', className:'primary', textContent:'Завершить и сохранить'});
+  twice(finish, 'Завершить и сохранить', async () => {
+    const mine = session, done = check;
+    finish.disabled = true; error.textContent = 'Сохраняю…';
+    try {
+      const d = await api({action:'checkSave', object:done.object, place:done.place, found:done.found, unknown:done.unknown, note:note.value});
+      if (mine !== session) return;
+      check = null; checkStore.set(null);
+      checkDone(done, d);
+    } catch(e) { fail(e, error, finish); finish.textContent = 'Завершить и сохранить'; delete finish.dataset.sure; }
+  });
+  const drop = el('button', {type:'button', className:'danger', textContent:'Бросить проверку'});
+  twice(drop, 'Бросить проверку', () => { check = null; checkStore.set(null); openCheck(); });
+  openWork('Инвентаризация', false, head,
+    picker(() => items, mark, c => { if (!check.unknown.includes(c)) { check.unknown.unshift(c); checkStore.set(check); draw(); } }),
+    tabs, list, el('label', {}, 'Комментарий', note), error, el('div', {className:'actions'}, drop, finish));
+  draw();
+}
+
+function checkDone(done, d){
+  const byId = id => items.find(i => i.id === id);
+  const cols = [col('Результат', r => r[0]), numCol('№', r => r[1]), col('Позиция', r => { const i = byId(r[1]); return i ? title(i) : ''; }),
+    col('QR', r => (byId(r[1]) || {})[F.qr] || ''), col('Серийный номер', r => (byId(r[1]) || {})[F.serial] || ''), col('Кто держит', r => (byId(r[1]) || {})[F.user] || '')];
+  const rows = [...d.missing.map(id => ['Не найдено', id]), ...d.extra.map(id => ['Лишнее', id])];
+  const error = alertBox();
+  const move = el('button', {type:'button', textContent:'Записать лишние сюда (' + d.extra.length + ')', hidden: !d.extra.length || (!done.place && !!me.object)});
+  move.onclick = async () => {
+    move.disabled = true; error.textContent = '';
+    try {
+      const r = await api({action:'bulk', kind:'move', ids:d.extra.slice(0, 200), place:done.place, object:me.object ? '' : done.object});
+      replaceItems(r.items); toast('Перенесено: ' + r.items.length); move.hidden = true;
+    } catch(e) { fail(e, error, move); }
+  };
+  openWork('Инвентаризация', true,
+    el('div', {className:'big', textContent:'Найдено ' + d.found + ' из ' + d.expected}),
+    el('p', {className:'note', textContent:'Результат сохранён в лист «Инвентаризации». Не найдено: ' + d.missing.length + ', лишних: ' + d.extra.length + '.' + (d.unknown.length ? ' Неизвестные коды: ' + d.unknown.join('; ') : '')}),
+    rows.length ? makeTable({cols, rows:() => rows, st:{page:0}, name:'Инвентаризация'}) : el('p', {textContent:'Всё на месте.'}),
+    error, el('div', {className:'actions'}, move, el('button', {type:'button', className:'primary', textContent:'Новая проверка', onclick: openCheck})));
+}
+
+/* ---------- Ремонты ---------- */
+const repairCols = () => [col('Позиция', r => r.name), numCol('№', r => r.id), col('Объект', r => r.object),
+  dateCol('Отдан', r => r.sent), col('Куда', r => r.where), col('Неисправность', r => r.problem), col('Кто отдал', r => r.by),
+  dateCol('Вернулся', r => r.back), numCol('Стоимость', r => r.cost), col('Что сделано', r => r.done), col('Кто принял', r => r.accepted),
+  numCol('Дней', r => { const a = parseDate(r.sent), b = r.back ? parseDate(r.back) : today(); return a === null || b === null ? '' : Math.max(0, Math.round((b - a) / DAY)); })];
+
+/* Форма «отдать в ремонт» или «принять из ремонта» в окне карточки */
+function repairForm(item, record, after){
+  const d = $('card');
+  const error = alertBox();
+  const input = (placeholder, extra) => el('input', Object.assign({autocomplete:'off', placeholder}, extra));
+  const where = input('Мастерская или мастер'), problem = input('Не включается, сломан патрон…'), done = input('Что заменили'), cost = input('0', {inputMode:'decimal'});
+  const state = el('select', {}, ...['Рабочее','Сломан','Неизвестно'].map(v => new Option(v, v)));
+  const save = el('button', {className:'primary', textContent: record ? 'Принять из ремонта' : 'Отдать в ремонт'});
+  const form = el('form', {}, ...(record
+    ? [el('label', {}, 'Стоимость, руб.', cost), el('label', {}, 'Что сделано', done), el('label', {}, 'Состояние после ремонта', state)]
+    : [el('label', {}, 'Что сломалось', problem), el('label', {}, 'Куда отдаём', where)]),
+    error, el('div', {className:'actions'}, el('button', {type:'button', textContent:'Отмена', onclick(){ item && !record ? openCard(item) : d.close(); }}), save));
+  form.onsubmit = async ev => {
+    ev.preventDefault(); save.disabled = true; error.textContent = '';
+    const mine = session;
+    try {
+      const r = await api(record ? {action:'repairClose', code:record.code, cost:cost.value, done:done.value, state:state.value}
+        : {action:'repairOpen', id:item.id, problem:problem.value, where:where.value});
+      if (mine !== session) return;
+      if (r.item) replaceItems([r.item]);
+      d.close(); toast(record ? 'Принято из ремонта' : 'Отдано в ремонт');
+      if (after) after(r.rows);
+    } catch(e) { fail(e, error, save); }
+  };
+  d.replaceChildren(el('h2', {textContent: (record ? 'Из ремонта: ' : 'В ремонт: ') + (record ? record.name + ' · № ' + record.id : title(item) + ' · № ' + item.id)}), form);
+  if (!d.open) d.showModal();
+}
+
+async function openRepairs(){
+  const error = alertBox(), body = el('div');
+  let tab = 'open', rows = [];
+  const st = {open:{q:'', sort:'Отдан', dir:1}, loose:{q:'', sort:'№', dir:1}, closed:{q:'', sort:'Вернулся', dir:-1}};
+  const mineOnly = list => curObj ? list.filter(r => r.object === curObj) : list;
+  function draw(){
+    const open = mineOnly(rows.filter(r => !r.back)), closed = mineOnly(rows.filter(r => r.back));
+    const loose = here().filter(i => i[F.state] === 'Ремонт' && !rows.some(r => !r.back && r.id === i.id));
+    const s = st[tab];
+    const action = (text, run) => col('Действие', () => '', {render: r => el('button', {type:'button', textContent:text, onclick(){ run(r); }})});
+    const update = fresh => { rows = fresh; draw(); };
+    let cols, data;
+    if (tab === 'open') { cols = [action('Принять', r => repairForm(null, r, update)), ...repairCols().filter(c => !['Вернулся','Стоимость','Что сделано','Кто принял'].includes(c.title))]; data = open; }
+    else if (tab === 'loose') {
+      cols = [action('Оформить', i => repairForm(i, null, update)), numCol('№', i => i.id), col('Позиция', title), col('QR', i => i[F.qr]), col('Серийный номер', i => i[F.serial]), col('Место', i => i[F.place]), col('Кто держит', i => i[F.user])];
+      data = loose;
+    } else { cols = repairCols(); data = closed; }
+    let table;
+    const search = el('input', {type:'search', value:s.q, placeholder:'Поиск', oninput(){ s.q = search.value; s.page = 0; table.redraw(); }});
+    table = makeTable({cols, st:s, name:'Ремонты', rows:() => data.filter(r => matches(s.q, cols.map(c => c.get(r))))});
+    body.replaceChildren(
+      segments([['open','Сейчас в ремонте · ' + open.length], ['loose','Без оформления · ' + loose.length], ['closed','Вернулись · ' + closed.length]], tab, t => { tab = t; draw(); }),
+      tab === 'loose' ? el('p', {className:'note', textContent:'У этих позиций стоит состояние «Ремонт», но нет записи, когда и куда отдали.'}) : '',
+      el('div', {className:'a-filters'}, el('label', {className:'grow'}, 'Поиск', search)), table);
+  }
+  openWork('Ремонты', true, error, body);
+  error.textContent = 'Загружаю…';
+  try { rows = (await api({action:'repairs'})).rows; error.textContent = ''; draw(); }
+  catch(e) { fail(e, error); }
+}
+
+/* ---------- История и действия в карточке ---------- */
+function cardExtras(item){
+  const nodes = [];
+  if (!me || me.guest) return nodes;
+  if (can('journal')) {
+    const body = el('div', {}, el('p', {className:'note', textContent:'Загружаю…'}));
+    const box = el('details', {className:'hist'}, el('summary', {textContent:'История позиции'}), body);
+    let loaded = false;
+    box.ontoggle = async () => {
+      if (!box.open || loaded) return;
+      loaded = true;
+      try {
+        const d = await api({action:'history', id:item.id});
+        const repairs = d.repairs.map(r => el('div', {className:'jrow'},
+          el('div', {className:'h'}, el('span', {textContent:'Ремонт ' + r.sent + (r.back ? ' — ' + r.back : ' — ещё не вернулся')}), el('b', {textContent:r.cost ? r.cost + ' руб.' : ''})),
+          el('div', {textContent:[r.where, r.problem, r.done].filter(Boolean).join(' · ')})));
+        const rows = d.rows.map(r => el('div', {className:'jrow'},
+          el('div', {className:'h'}, el('span', {textContent:r.t}), el('b', {textContent:r.who})),
+          el('div', {textContent: r.field + (r.was || r.now ? ': ' + (r.was || '—') + ' → ' + (r.now || '—') : '')})));
+        body.replaceChildren(...repairs, ...rows);
+        if (!rows.length && !repairs.length) body.append(el('p', {className:'note', textContent:'Изменений через сайт ещё не было.'}));
+      } catch(e) {
+        loaded = false;
+        if (e.message === 'auth') return showLogin('Сессия закончилась, войдите снова');
+        body.replaceChildren(el('p', {className:'error', textContent:e.message}));
+      }
+    };
+    nodes.push(box);
+  }
+  const buttons = el('div', {className:'seg'});
+  if (can('update')) {
+    const repair = el('button', {type:'button', textContent: item[F.state] === 'Ремонт' ? 'Вернулся из ремонта' : 'Отдать в ремонт'});
+    repair.onclick = async () => {
+      repair.disabled = true;
+      try {
+        const record = (await api({action:'repairs'})).rows.find(r => r.id === item.id && !r.back);
+        repairForm(item, record || null); // открытой записи нет: оформляем отправку
+      } catch(e) { repair.disabled = false; toast(e.message); }
+    };
+    buttons.append(repair);
+  }
+  if (!onStore(item[F.user] || '')) buttons.append(el('button', {type:'button', textContent:'Акт выдачи', onclick(){ openAct('issue', [item], item[F.user]); }}));
+  if (buttons.children.length) nodes.push(buttons);
+  return nodes;
+}
+
+$('bulkBtn').onclick = openBulk;
+$('checkBtn').onclick = openCheck;
+$('repairBtn').onclick = openRepairs;
 
 /* Закрытие окон: щелчок мимо окна. Esc закрывает их сам браузер */
 function outside(ev, d){
