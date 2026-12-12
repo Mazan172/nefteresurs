@@ -708,6 +708,7 @@ const CHIPS = {
   dup:['Дубли QR', i => i[F.qr] && qrCount[norm(i[F.qr])] > 1]
 };
 const PAGE = 60;
+let choices = {}; // допустимые значения колонок: берутся из выпадающих списков таблицы
 let items = [], fields = [], me = null, token = '', chip = '', limit = PAGE, qrCount = {}, scanner = null, session = 0, pendingScan = '';
 
 const can = perm => !!(me && me.perms && me.perms.includes(perm));
@@ -764,7 +765,7 @@ async function load(){
   try {
     const data = await api({action:'list'});
     if (mine !== session) return false;
-    items = data.items; fields = data.fields; me = data.user;
+    items = data.items; fields = data.fields; me = data.user; choices = data.choices || {};
     store.set(token);
     $('login').hidden = true; $('app').hidden = false;
     $('tools').hidden = !!me.guest; $('usersBtn').hidden = !can('users'); $('journalBtn').hidden = !can('journal'); $('passBtn').hidden = !!me.guest;
@@ -799,6 +800,9 @@ const values = field => {
   here().forEach(i => { if (i[field]) set.add(i[field]); });
   return [...set].sort((a,b) => a.localeCompare(b,'ru'));
 };
+
+/** Значения для форм: если в таблице у колонки жёсткий список, то только он */
+const formValues = f => choices[f] ? choices[f].slice() : values(f);
 
 function buildFilters(){
   const box = $('filters');
@@ -918,7 +922,14 @@ function openForm(item, names, preset){
       select.value = item ? item[f] : curObj || objects[0]; input.value = select.value; input.hidden = true;
       row.insertBefore(select, input);
     }
-    if ([F.kind,F.brand,F.state,F.place,F.user,F.hold].includes(f)) {
+    if (choices[f]) {
+      // в таблице у колонки жёсткий список: выбирать можно только из него (текущее значение остаётся, чтобы не терять его)
+      const list = formValues(f);
+      if (input.value && !list.includes(input.value)) list.unshift(input.value);
+      const select = el('select', {onchange(){ input.value = select.value; }}, new Option('— не указано —', ''), ...list.map(v => new Option(v, v)));
+      select.value = input.value; input.hidden = true;
+      row.insertBefore(select, input);
+    } else if ([F.kind,F.brand,F.state,F.place,F.user,F.hold].includes(f)) {
       // выпадающий список с возможностью ввести новое значение
       const select = el('select', {onchange(){
         input.hidden = select.value !== '\u0001';
@@ -1631,7 +1642,7 @@ async function loadAdmin(){
   try {
     const [data, list] = await Promise.all([api({action:'stats'}), api({action:'list'})]);
     if (mine !== session) return;
-    admin = data; items = list.items; fields = list.fields; setupObjects(list.objects);
+    admin = data; items = list.items; fields = list.fields; choices = list.choices || {}; setupObjects(list.objects);
     index(); buildFilters(); render();
     view.ready = true; view.error.textContent = ''; openTab(view.tab);
   } catch(e) {
@@ -1826,14 +1837,21 @@ function openBulk(){
   const bind = (key, node) => { node.value = bulk[key]; node.oninput = node.onchange = () => bulk[key] = node.value; return node; };
   const fieldsBox = el('div', {className:'two'});
   if (bulk.kind === 'issue') {
-    const to = bind('to', el('input', {autocomplete:'off', placeholder:'Фамилия или бригада'}));
-    to.setAttribute('list', 'people');
-    fieldsBox.append(el('label', {}, 'Кому выдаём', to, datalist('people', values(F.user).filter(v => !onStore(v)))));
+    const people = formValues(F.user).filter(v => !onStore(v));
+    if (choices[F.user]) fieldsBox.append(el('label', {}, 'Кому выдаём', bind('to', options('— выберите —', people))));
+    else {
+      const to = bind('to', el('input', {autocomplete:'off', placeholder:'Фамилия или бригада'}));
+      to.setAttribute('list', 'people');
+      fieldsBox.append(el('label', {}, 'Кому выдаём', to, datalist('people', people)));
+    }
   }
-  const place = bind('place', el('input', {autocomplete:'off', placeholder:'не менять'}));
-  place.setAttribute('list', 'places');
-  fieldsBox.append(el('label', {}, 'Место', place, datalist('places', values(F.place))),
-    el('label', {}, 'Состояние', bind('state', options('не менять', values(F.state)))));
+  if (choices[F.place]) fieldsBox.append(el('label', {}, 'Место', bind('place', options('не менять', formValues(F.place)))));
+  else {
+    const place = bind('place', el('input', {autocomplete:'off', placeholder:'не менять'}));
+    place.setAttribute('list', 'places');
+    fieldsBox.append(el('label', {}, 'Место', place, datalist('places', values(F.place))));
+  }
+  fieldsBox.append(el('label', {}, 'Состояние', bind('state', options('не менять', formValues(F.state)))));
   if (bulk.kind === 'move' && !me.object && objects.length > 1) fieldsBox.append(el('label', {}, 'Перенести на объект', bind('object', options('не менять', objects))));
   go.onclick = async () => {
     const sel = chosen(), mine = session;
