@@ -261,6 +261,9 @@ dialog#act{width:min(820px,calc(100% - 16px))}
 .paper .sign{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
 .paper .sign div{border-top:1px solid #111;padding-top:4px;font-size:12px}
 #print{display:none}
+.paper .brk{break-before:page;margin-top:28px;border-top:2px dashed #999;padding-top:18px}
+.actlist{max-height:240px;overflow:auto}
+@media print{.paper .brk{margin-top:0;border-top:0;padding-top:0}}
 @media print{
   @page{margin:12mm}
   body{background:#fff!important}
@@ -393,7 +396,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
     </div>
     <select id="objSel" aria-label="Объект" hidden></select>
     <div class="tools" id="tools" hidden>
-      <button id="bulkBtn" type="button">Выдача</button><button id="checkBtn" type="button">Инвентаризация</button><button id="repairBtn" type="button">Ремонты</button><button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Админ-панель</button><button id="passBtn" type="button">Мой пароль</button>
+      <button id="bulkBtn" type="button">Выдача</button><button id="checkBtn" type="button">Инвентаризация</button><button id="repairBtn" type="button">Ремонты</button><button id="actBtn" type="button">Акт</button><button id="holderBtn" type="button">Что у кого</button><button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Админ-панель</button><button id="passBtn" type="button">Мой пароль</button>
     </div>
   </div></header>
   <main class="wrap">
@@ -630,7 +633,8 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
   <div class="h-card">
     <ul class="h-check">
       <li><b>Выдать или вернуть сразу несколько</b><p>«Выдача» → сканируйте инструменты подряд кнопкой «Камера» или вводите код и название. Выберите «Выдать» и укажите, кому, либо «Вернуть». Нажмите кнопку внизу: даты заполнятся сами.</p></li>
-      <li><b>Акт на печать</b><p>После выдачи или возврата нажмите «Акт на печать», проверьте, кто сдал и кто принял, затем «Печать / сохранить PDF». У выданной позиции кнопка «Акт выдачи» есть и в карточке.</p></li>
+      <li><b>Акт на печать</b><p>Кнопка «Акт» (или «Акт на печать» после выдачи). В акт можно добавлять сколько угодно позиций: по коду, названию, камерой или кнопкой «Добавить всё, что сейчас на руках у…». Переключатель вверху меняет выдачу на возврат. Затем «Печать / сохранить PDF». Акт на одну позицию открывается и из её карточки.</p></li>
+      <li><b>Что у кого</b><p>Кнопка «Что у кого»: выберите компанию или человека и распечатайте список всего, что у них на руках, с датами выдачи, числом дней и подписями. Вариант «Все» печатает свод: каждый на своей странице.</p></li>
       <li><b>Инвентаризация</b><p>Выберите объект и место, нажмите «Начать» и сканируйте всё подряд. То, что без наклейки, отметьте кнопкой «Есть». «Завершить и сохранить» покажет, чего не нашли. Прогресс хранится на этом телефоне.</p></li>
       <li><b>Ремонт</b><p>В карточке «Отдать в ремонт»: что сломалось и куда. Когда вернётся, «Вернулся из ремонта»: стоимость и что сделано. Весь список под кнопкой «Ремонты».</p></li>
       <li><b>История позиции</b><p>В карточке раскройте «История позиции»: кто и когда брал, менял и чинил.</p></li>
@@ -1383,7 +1387,7 @@ function drawItems(){
 function drawIssued(){
   const st = state('issued', {sort:'Дней на руках', dir:-1});
   const out = items.filter(i => !onStore(i[F.user]));
-  const days = i => { const t = parseDate(i[COL.out]); return t === null ? '' : Math.max(0, Math.round((today() - Math.floor(t / DAY) * DAY) / DAY)); };
+  const days = daysOut;
   const cols = [col('Кто', i => i[F.user]), numCol('№', i => i.id), col('Объект', i => i['Объект']),
     col('Позиция', i => [i[F.kind], i[F.brand], i[F.desc]].filter(Boolean).join(' ')),
     col('QR', i => i[F.qr], {cls:'nw'}), col('Серийный номер', i => i[F.serial], {cls:'nw'}),
@@ -1396,6 +1400,7 @@ function drawIssued(){
     field('Кто', st, 'who', select('все (' + uniq(out.map(i => i[F.user])).length + ')', uniq(out.map(i => i[F.user]))), change),
     field('Объект', st, 'obj', select('все', uniq(out.map(i => i['Объект']))), change),
     field('Держат не меньше, дней', st, 'min', el('input', {type:'number', min:0, inputMode:'numeric'}), change),
+    el('button', {type:'button', textContent:'Справка «что у кого»', onclick(){ openHolder(st.who || ''); }}),
     el('button', {type:'button', textContent:'Акт на печать', onclick(){
       if (!st.who) return toast('Сначала выберите человека в поле «Кто»');
       openAct('issue', out.filter(i => i[F.user] === st.who && (!st.obj || i['Объект'] === st.obj)), st.who);
@@ -1898,14 +1903,44 @@ function bulkDone(kind, to, d, snapshot){
 
 /* ---------- Акт на печать ---------- */
 const actBox = $('act');
+/* Печать: страница (книжная или альбомная) задаётся перед вызовом печати */
+function printPaper(node, landscape){
+  let st = $('pageSize');
+  if (!st) { st = el('style', {id:'pageSize'}); document.head.append(st); }
+  st.textContent = '@page{size:A4 ' + (landscape ? 'landscape' : 'portrait') + ';margin:12mm}';
+  $('print').replaceChildren(node.cloneNode(true));
+  document.body.classList.add('printing');
+  window.print();
+}
+const daysOut = i => { const t = parseDate(i[COL.out]); return t === null ? '' : Math.max(0, Math.round((today() - Math.floor(t / DAY) * DAY) / DAY)); };
+const holdersList = () => {
+  const map = new Map();
+  here().forEach(i => { const u = i[F.user]; if (u && !onStore(u)) map.set(u, (map.get(u) || 0) + 1); });
+  return [...map].sort((a, b) => b[1] - a[1] || coll.compare(a[0], b[0]));
+};
+
+/* Акт выдачи или возврата: позиции можно добавлять и убирать, пока акт открыт */
 function openAct(kind, list, person){
-  const out = kind === 'issue';
-  const giver = el('input', {value: out ? me.name : person});
-  const taker = el('input', {value: out ? person : me.name});
-  const paper = el('div', {className:'paper'});
-  const objs = uniq(list.map(i => i[OBJ]));
+  list = list.slice();
+  const giver = el('input', {autocomplete:'off'}), taker = el('input', {autocomplete:'off'});
+  const people = formValues(F.user).filter(v => !onStore(v));
+  giver.setAttribute('list', 'actPeople'); taker.setAttribute('list', 'actPeople');
+  const names = () => { giver.value = kind === 'issue' ? me.name : (person || ''); taker.value = kind === 'issue' ? (person || '') : me.name; };
+  names();
+  const paper = el('div', {className:'paper'}), rows = el('div', {className:'rows actlist'}), head = el('div');
+  const print = el('button', {type:'button', className:'primary', textContent:'Печать / сохранить PDF', onclick(){ printPaper(paper, false); }});
+  const add = i => { if (list.some(x => x.id === i.id)) return false; list.push(i); draw(); return true; };
   function draw(){
-    const date = dayText(today());
+    const out = kind === 'issue', date = dayText(today()), objs = uniq(list.map(i => i[OBJ]));
+    head.replaceChildren(segments([['issue','Акт выдачи'], ['return','Акт возврата']], kind, k => {
+      if (k === kind) return;
+      kind = k; const g = giver.value; giver.value = taker.value; taker.value = g; draw();
+    }));
+    rows.replaceChildren(...(list.length ? list.map(i => el('div', {},
+      el('span', {}, title(i), el('small', {textContent:'№ ' + i.id + ' · ' + codes(i) + (i[F.user] ? ' · у: ' + i[F.user] : '')})),
+      el('button', {type:'button', textContent:'Убрать', onclick(){ list = list.filter(x => x.id !== i.id); draw(); }})))
+      : [el('p', {className:'note', textContent:'Позиций пока нет: добавьте по коду, названию или камерой.'})]));
+    print.disabled = !list.length;
     const row = cells => el('tr', {}, ...cells.map(c => el('td', {textContent:c})));
     paper.replaceChildren(
       el('h3', {textContent: out ? 'АКТ выдачи инструмента и оборудования' : 'АКТ возврата инструмента и оборудования'}),
@@ -1917,15 +1952,64 @@ function openAct(kind, list, person){
       el('div', {className:'sign'}, el('div', {textContent:'Сдал: подпись / ' + (giver.value || 'расшифровка')}), el('div', {textContent:'Принял: подпись / ' + (taker.value || 'расшифровка')})));
   }
   giver.oninput = taker.oninput = draw;
+  const holder = el('select', {}, new Option('— выберите —', ''), ...holdersList().map(([n, c]) => new Option(n + ' · ' + c, n)));
+  const addAll = el('button', {type:'button', textContent:'Добавить всё', onclick(){
+    if (!holder.value) return toast('Выберите, у кого');
+    const found = here().filter(i => i[F.user] === holder.value && !list.some(x => x.id === i.id));
+    list.push(...found); draw(); toast('Добавлено: ' + found.length);
+  }});
+  const pick = picker(() => here(), i => add(i) ? 'Добавлено: ' + title(i) + ' (№ ' + i.id + ')' : 'Уже в акте: № ' + i.id);
+  actBox.replaceChildren(
+    head === null ? '' : el('div', {}, head),
+    el('div', {className:'two'}, el('label', {}, 'Сдал', giver), el('label', {}, 'Принял', taker)), datalist('actPeople', people),
+    pick,
+    el('div', {className:'a-filters'}, el('label', {}, 'Добавить всё, что сейчас на руках у', holder), addAll),
+    rows, paper,
+    el('div', {className:'actions'}, el('button', {type:'button', textContent:'Закрыть', onclick(){ actBox.close(); }}), print));
   draw();
-  actBox.replaceChildren(el('div', {className:'two'}, el('label', {}, 'Сдал', giver), el('label', {}, 'Принял', taker)), paper,
-    el('div', {className:'actions'}, el('button', {type:'button', textContent:'Закрыть', onclick(){ actBox.close(); }}),
-      el('button', {type:'button', className:'primary', textContent:'Печать / сохранить PDF', onclick(){
-        $('print').replaceChildren(paper.cloneNode(true));
-        document.body.classList.add('printing');
-        window.print();
-      }})));
   if (!actBox.open) actBox.showModal();
+}
+actBox.addEventListener('close', stopPicker);
+
+/* ---------- Что у кого: список для печати ---------- */
+function openHolder(pre){
+  const st = {page:0, sort:'Дней на руках', dir:-1};
+  const sel = el('select', {}, new Option('Все: свод по компаниям и людям', ''), ...holdersList().map(([n, c]) => new Option(n + ' · ' + c, n)));
+  sel.value = pre || ''; if (sel.selectedIndex < 0) sel.value = '';
+  const body = el('div');
+  const rowsOf = who => here().filter(i => who ? i[F.user] === who : (i[F.user] && !onStore(i[F.user])))
+    .sort((a, b) => coll.compare(title(a), title(b)) || coll.compare(a.id, b.id));
+  function section(who, list, first){
+    const row = cells => el('tr', {}, ...cells.map(c => el('td', {textContent:c})));
+    const objs = uniq(list.map(i => i[OBJ]));
+    const sec = el('div', first ? {} : {className:'brk'},
+      el('h3', {textContent:'СПРАВКА о наличии имущества на руках'}),
+      el('p', {className:'sub', textContent:'Нефтересурс · на ' + dayText(today()) + (objs.length ? ' · объект: ' + objs.join(', ') : '')}),
+      el('p', {textContent:'Находится у: ' + who + '.'}),
+      el('table', {}, el('thead', {}, el('tr', {}, ...['№ п/п','Инв. №','Наименование','Номер QR','Серийный номер','Дата выдачи','Дней','Состояние','Место'].map(h => el('th', {textContent:h})))),
+        el('tbody', {}, ...list.map((i, n) => row([String(n + 1), i.id, title(i), i[F.qr] || '—', i[F.serial] || '—', i[COL.out] || '—', String(daysOut(i) === '' ? '—' : daysOut(i)), i[F.state] || '—', i[F.place] || '—'])))),
+      el('p', {textContent:'Всего позиций: ' + list.length + '. Наличие подтверждаю.'}),
+      el('div', {className:'sign'}, el('div', {textContent:'Представитель «' + who + '»: подпись / расшифровка'}), el('div', {textContent:'Ответственный: ' + me.name + ', подпись'})));
+    return sec;
+  }
+  function draw(){
+    const who = sel.value, list = rowsOf(who);
+    const cols = [col('Кто держит', i => i[F.user]), numCol('№', i => i.id), col('Наименование', title), col('QR', i => i[F.qr], {cls:'nw'}),
+      col('Серийный номер', i => i[F.serial], {cls:'nw'}), dateCol('Дата выдачи', i => i[COL.out] || ''), numCol('Дней на руках', daysOut),
+      col('Состояние', i => i[F.state], {render: i => badge(i[F.state])}), col('Место', i => i[F.place]), col('Объект', i => i[OBJ])];
+    const paper = el('div', {className:'paper'});
+    if (who) paper.append(section(who, list, true));
+    else holdersList().forEach(([name], n) => paper.append(section(name, rowsOf(name), n === 0)));
+    const print = el('button', {type:'button', className:'primary', textContent:'Печать / сохранить PDF', disabled:!list.length, onclick(){ printPaper(paper, true); }});
+    body.replaceChildren(
+      el('p', {className:'note', textContent: who ? 'Всё, что числится за выбранным человеком или компанией (колонка «Пользователь»).' : 'В печати каждая компания и каждый человек идут на отдельной странице.'}),
+      el('div', {className:'big', textContent: list.length + (who ? ' поз.' : ' поз. на руках')}),
+      makeTable({cols, st, rows:() => list, name:'Что у кого', onRow: openCard}),
+      el('div', {className:'actions'}, print));
+  }
+  sel.onchange = draw;
+  openWork('Что у кого', true, el('div', {className:'a-filters'}, el('label', {className:'grow'}, 'Компания или человек', sel)), body);
+  draw();
 }
 window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
 
@@ -2146,6 +2230,8 @@ function cardExtras(item){
 $('bulkBtn').onclick = openBulk;
 $('checkBtn').onclick = openCheck;
 $('repairBtn').onclick = openRepairs;
+$('actBtn').onclick = () => openAct('issue', [], '');
+$('holderBtn').onclick = () => openHolder('');
 
 /* Закрытие окон: щелчок мимо окна. Esc закрывает их сам браузер */
 function outside(ev, d){
