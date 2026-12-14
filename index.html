@@ -261,6 +261,15 @@ dialog#act{width:min(820px,calc(100% - 16px))}
 .paper .sign{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
 .paper .sign div{border-top:1px solid #111;padding-top:4px;font-size:12px}
 #print{display:none}
+.combo{position:relative;margin-top:4px}
+.combo>input{margin:0}
+.combo ul{position:absolute;z-index:20;left:0;right:0;top:100%;max-height:230px;overflow:auto;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.combo ul,.combo li{text-transform:none;letter-spacing:0;font:500 15px/1.3 var(--sans);color:var(--text)}
+.combo li{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.combo li:last-child{border-bottom:0}
+.combo li[aria-selected=true],.combo li:hover{background:rgba(251,195,0,.28)}
+.combo li.new{font-weight:700}
+.combo li.none{color:var(--muted);cursor:default}
 .paper .brk{break-before:page;margin-top:28px;border-top:2px dashed #999;padding-top:18px}
 .actlist{max-height:240px;overflow:auto}
 @media print{.paper .brk{margin-top:0;border-top:0;padding-top:0}}
@@ -396,7 +405,7 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
     </div>
     <select id="objSel" aria-label="Объект" hidden></select>
     <div class="tools" id="tools" hidden>
-      <button id="bulkBtn" type="button">Выдача</button><button id="checkBtn" type="button">Инвентаризация</button><button id="repairBtn" type="button">Ремонты</button><button id="actBtn" type="button">Акт</button><button id="holderBtn" type="button">Что у кого</button><button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Админ-панель</button><button id="passBtn" type="button">Мой пароль</button>
+      <button id="bulkBtn" type="button">Выдача</button><button id="checkBtn" type="button">Инвентаризация</button><button id="repairBtn" type="button">Ремонты</button><button id="actBtn" type="button">Акт</button><button id="holderBtn" type="button">Что у кого</button><button id="dayBtn" type="button">За день</button><button id="journalBtn" type="button">Журнал</button><button id="usersBtn" type="button" hidden>Админ-панель</button><button id="passBtn" type="button">Мой пароль</button>
     </div>
   </div></header>
   <main class="wrap">
@@ -634,6 +643,8 @@ button.h-inline:hover{border:0;background:rgba(251,195,0,.22)}
     <ul class="h-check">
       <li><b>Выдать или вернуть сразу несколько</b><p>«Выдача» → сканируйте инструменты подряд кнопкой «Камера» или вводите код и название. Выберите «Выдать» и укажите, кому, либо «Вернуть». Нажмите кнопку внизу: даты заполнятся сами.</p></li>
       <li><b>Акт на печать</b><p>Кнопка «Акт» (или «Акт на печать» после выдачи). В акт можно добавлять сколько угодно позиций: по коду, названию, камерой или кнопкой «Добавить всё, что сейчас на руках у…». Переключатель вверху меняет выдачу на возврат. Затем «Печать / сохранить PDF». Акт на одну позицию открывается и из её карточки.</p></li>
+      <li><b>Отчёт за день</b><p>Кнопка «За день»: что выдавали и что возвращали сегодня (или за выбранные даты), кто брал и у кого вещь сейчас. Печать на A4 или CSV.</p></li>
+      <li><b>Вид имущества и бренд</b><p>В форме начните вводить название: список сразу сузится. Если нужного нет, выберите строку «+ Добавить …»: значение попадёт и в список таблицы.</p></li>
       <li><b>Что у кого</b><p>Кнопка «Что у кого»: выберите компанию или человека и распечатайте список всего, что у них на руках, с датами выдачи, числом дней и подписями. Вариант «Все» печатает свод: каждый на своей странице.</p></li>
       <li><b>Инвентаризация</b><p>Выберите объект и место, нажмите «Начать» и сканируйте всё подряд. То, что без наклейки, отметьте кнопкой «Есть». «Завершить и сохранить» покажет, чего не нашли. Прогресс хранится на этом телефоне.</p></li>
       <li><b>Ремонт</b><p>В карточке «Отдать в ремонт»: что сломалось и куда. Когда вернётся, «Вернулся из ремонта»: стоимость и что сделано. Весь список под кнопкой «Ремонты».</p></li>
@@ -913,6 +924,56 @@ function openDelete(item){
   d.querySelector('.actions button').focus(); // фокус на «Отмена»
 }
 
+/**
+ * Поле с быстрым поиском: пишете часть слова, выбираете из списка.
+ * allowNew: если такого значения нет, появляется строка «+ Добавить …».
+ * Само значение лежит в скрытом input (hidden), как у остальных полей формы.
+ */
+function combo(hidden, list, allowNew, label){
+  const box = el('div', {className:'combo'});
+  const text = el('input', {type:'text', autocomplete:'off', placeholder:'Начните вводить для поиска', value:hidden.value});
+  text.setAttribute('role', 'combobox'); text.setAttribute('aria-expanded', 'false'); text.setAttribute('aria-label', label);
+  const ul = el('ul'); ul.hidden = true; ul.setAttribute('role', 'listbox');
+  let shown = [], at = -1;
+  const close = () => { ul.hidden = true; text.setAttribute('aria-expanded', 'false'); at = -1; };
+  const choose = v => { hidden.value = v; text.value = v; close(); };
+  function draw(){
+    const words = lower(text.value).split(/\s+/).filter(Boolean);
+    const found = list.filter(v => { const t = lower(v); return words.every(w => t.includes(w)); });
+    // сначала те, что начинаются с введённого
+    const first = lower(text.value.trim());
+    found.sort((a, b) => (lower(b).startsWith(first) - lower(a).startsWith(first)) || coll.compare(a, b));
+    shown = found.slice(0, 60).map(v => [v, v]);
+    const typed = text.value.trim();
+    if (allowNew && typed && !list.some(v => lower(v) === lower(typed))) shown.push([typed, '+ Добавить «' + typed + '»', true]);
+    ul.replaceChildren(...(shown.length ? shown.map(([v, t, isNew], n) => {
+      const li = el('li', {textContent:t, className:isNew ? 'new' : ''});
+      li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(n === at));
+      li.onmousedown = ev => { ev.preventDefault(); choose(v); }; // раньше blur поля
+      return li;
+    }) : [el('li', {className:'none', textContent:'Ничего не найдено'})]));
+    ul.hidden = false; text.setAttribute('aria-expanded', 'true');
+  }
+  const mark = () => [...ul.children].forEach((li, n) => { li.setAttribute('aria-selected', String(n === at)); if (n === at) li.scrollIntoView({block:'nearest'}); });
+  text.onfocus = () => { text.select(); draw(); };
+  text.oninput = () => { at = -1; draw(); if (!text.value.trim()) hidden.value = ''; };
+  text.onkeydown = ev => {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); if (ul.hidden) draw(); at = Math.min(shown.length - 1, at + 1); mark(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); at = Math.max(0, at - 1); mark(); }
+    else if (ev.key === 'Enter') {
+      if (ul.hidden) return;
+      ev.preventDefault();
+      const real = shown.filter(x => !x[2]);
+      const pick = at >= 0 ? shown[at] : (real.length === 1 ? real[0] : real.find(x => lower(x[0]) === lower(text.value.trim())) || (!real.length ? shown[0] : null));
+      if (pick) choose(pick[0]);
+    } else if (ev.key === 'Escape' && !ul.hidden) { ev.stopPropagation(); ev.preventDefault(); close(); text.value = hidden.value; }
+  };
+  // ушли из поля, ничего не выбрав: остаётся прежнее значение, а не недописанный текст
+  text.onblur = () => { close(); text.value = hidden.value; };
+  box.append(text, ul);
+  return box;
+}
+
 function openForm(item, names, preset){
   const d = $('card'), isNew = !item;
   const inputs = {};
@@ -926,14 +987,20 @@ function openForm(item, names, preset){
       select.value = item ? item[f] : curObj || objects[0]; input.value = select.value; input.hidden = true;
       row.insertBefore(select, input);
     }
-    if (choices[f]) {
+    if (f === F.kind || f === F.brand) {
+      // быстрый поиск; нового значения в списке нет: «+ Добавить» (в список таблицы оно попадёт при сохранении)
+      const list = choices[f] ? formValues(f) : values(f);
+      if (input.value && !list.includes(input.value)) list.unshift(input.value);
+      input.hidden = true;
+      row.insertBefore(combo(input, list, true, f), input);
+    } else if (choices[f]) {
       // в таблице у колонки жёсткий список: выбирать можно только из него (текущее значение остаётся, чтобы не терять его)
       const list = formValues(f);
       if (input.value && !list.includes(input.value)) list.unshift(input.value);
       const select = el('select', {onchange(){ input.value = select.value; }}, new Option('— не указано —', ''), ...list.map(v => new Option(v, v)));
       select.value = input.value; input.hidden = true;
       row.insertBefore(select, input);
-    } else if ([F.kind,F.brand,F.state,F.place,F.user,F.hold].includes(f)) {
+    } else if ([F.state,F.place,F.user,F.hold].includes(f)) {
       // выпадающий список с возможностью ввести новое значение
       const select = el('select', {onchange(){
         input.hidden = select.value !== '\u0001';
@@ -963,6 +1030,14 @@ function openForm(item, names, preset){
     const mine = session;
     save.disabled = true; error.textContent = '';
     try {
+      for (const f of [F.kind, F.brand]) {
+        const v = changes[f];
+        if (!v || !choices[f] || choices[f].some(x => lower(x) === lower(v))) continue;
+        const added = await api({action:'addChoice', field:f, value:v}); // сначала в список таблицы, иначе таблица откажет
+        if (mine !== session) return;
+        Object.assign(choices, added.choices);
+        changes[f] = added.value;
+      }
       const data = await api(isNew ? {action:'add', changes} : {action:'update', id:item.id, changes, before});
       if (mine !== session) return;
       if (isNew) items.push(data.item); else Object.assign(item, data.item);
@@ -1971,6 +2046,48 @@ function openAct(kind, list, person){
 }
 actBox.addEventListener('close', stopPicker);
 
+/* ---------- Отчёт за день: что брали и у кого сейчас ---------- */
+function openDay(){
+  const iso = t => new Date(t).toISOString().slice(0, 10);
+  const st = {page:0, sort:'Кто брал', dir:1, from:iso(today()), to:iso(today())};
+  const body = el('div'), from = el('input', {type:'date', value:st.from}), to = el('input', {type:'date', value:st.to});
+  const within = v => { const t = parseDate(v); return t !== null && t >= Date.parse(st.from) && t < Date.parse(st.to) + DAY; };
+  const period = () => st.from === st.to ? dayText(Date.parse(st.from)) : dayText(Date.parse(st.from)) + ' – ' + dayText(Date.parse(st.to));
+  function draw(){
+    const taken = here().filter(i => within(i[COL.out])).sort((a, b) => coll.compare(a[COL.last] || a[F.user] || '', b[COL.last] || b[F.user] || '') || coll.compare(title(a), title(b)));
+    const back = here().filter(i => within(i[COL.back])).sort((a, b) => coll.compare(a[COL.last] || '', b[COL.last] || '') || coll.compare(title(a), title(b)));
+    const who = i => i[COL.last] || i[F.user] || '—';
+    const now = i => onStore(i[F.user]) ? 'на складе' : i[F.user];
+    const cols = [col('Кто брал', who), numCol('№', i => i.id), col('Наименование', title), col('QR', i => i[F.qr], {cls:'nw'}), col('Серийный номер', i => i[F.serial], {cls:'nw'}),
+      dateCol('Дата выдачи', i => i[COL.out] || ''), dateCol('Дата возврата', i => i[COL.back] || ''), col('Сейчас у', now), col('Место', i => i[F.place]), col('Состояние', i => i[F.state], {render: i => badge(i[F.state])})];
+    const paper = el('div', {className:'paper'});
+    const rowCells = (i, n) => [String(n + 1), who(i), i.id, title(i), i[F.qr] || '—', i[F.serial] || '—', now(i), i[F.place] || '—'];
+    const part = (name, list, first) => el('div', first ? {} : {className:'brk'},
+      el('h3', {textContent:name}),
+      el('table', {}, el('thead', {}, el('tr', {}, ...['№ п/п','Кто брал','Инв. №','Наименование','Номер QR','Серийный номер','Сейчас у','Место'].map(h => el('th', {textContent:h})))),
+        el('tbody', {}, ...list.map((i, n) => el('tr', {}, ...rowCells(i, n).map(c => el('td', {textContent:c})))))),
+      el('p', {textContent:'Всего позиций: ' + list.length + '.'}));
+    paper.append(el('p', {className:'sub', textContent:'Нефтересурс · отчёт за ' + period() + ' · составил: ' + me.name + (curObj ? ' · объект: ' + curObj : '')}),
+      part('Выдано за период', taken, true), part('Возвращено за период', back, true));
+    paper.lastChild.className = ''; // обе части идут подряд, а не с новой страницы
+    const print = el('button', {type:'button', className:'primary', textContent:'Печать / сохранить PDF', disabled:!taken.length && !back.length, onclick(){ printPaper(paper, true); }});
+    const mk = (list, name) => makeTable({cols, st:Object.assign(st, {}), rows:() => list, name});
+    body.replaceChildren(
+      el('div', {className:'big', textContent:'Выдано: ' + taken.length + ' · Возвращено: ' + back.length}),
+      el('h3', {textContent:'Выдано'}), taken.length ? mk(taken, 'Выдано за день') : el('p', {className:'note', textContent:'За этот период ничего не выдавали (по колонке «Дата выдачи»).'}),
+      el('h3', {textContent:'Возвращено'}), back.length ? mk(back, 'Возвращено за день') : el('p', {className:'note', textContent:'За этот период ничего не возвращали (по колонке «Дата возврата»).'}),
+      el('div', {className:'actions'}, print));
+  }
+  const upd = () => { st.from = from.value || iso(today()); st.to = to.value || st.from; if (st.to < st.from) st.to = st.from; st.page = 0; draw(); };
+  from.onchange = to.onchange = upd;
+  openWork('Отчёт за день', true,
+    el('div', {className:'a-filters'}, el('label', {}, 'С', from), el('label', {}, 'По', to),
+      el('button', {type:'button', textContent:'Сегодня', onclick(){ from.value = to.value = iso(today()); upd(); }}),
+      el('button', {type:'button', textContent:'Вчера', onclick(){ from.value = to.value = iso(today() - DAY); upd(); }})),
+    el('p', {className:'note', textContent:'Берётся из колонок «Дата выдачи» и «Дата возврата». «Кто брал» — колонка «Кто последний брал», «Сейчас у» — текущий пользователь.'}), body);
+  draw();
+}
+
 /* ---------- Что у кого: список для печати ---------- */
 function openHolder(pre){
   const st = {page:0, sort:'Дней на руках', dir:-1};
@@ -2232,6 +2349,7 @@ $('checkBtn').onclick = openCheck;
 $('repairBtn').onclick = openRepairs;
 $('actBtn').onclick = () => openAct('issue', [], '');
 $('holderBtn').onclick = () => openHolder('');
+$('dayBtn').onclick = openDay;
 
 /* Закрытие окон: щелчок мимо окна. Esc закрывает их сам браузер */
 function outside(ev, d){
